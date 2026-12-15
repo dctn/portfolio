@@ -252,10 +252,12 @@ textarea.input { resize: vertical; line-height: 1.45; }
 .bar-status .dot { width: 7px; height: 7px; background: var(--acc); flex: none; }
 .bar-status.busy .dot { animation: blink 1s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
-.bar-nav { display: flex; }
-.bar-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 44px; text-decoration: none; color: var(--ink-3); position: relative; }
+.bar-nav { display: flex; margin-left: auto; }
+.bar-nav a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 44px; padding: 0 9px; text-decoration: none; color: var(--ink-3); position: relative; white-space: nowrap; }
+.bar-nav a .n { color: var(--acc); opacity: .55; transition: opacity .4s var(--ease); }
+.bar-nav a:hover .n, .bar-nav a.on .n { opacity: 1; }
 .bar-nav a:hover, .bar-nav a.on { color: var(--ink); }
-.bar-nav a.on::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 8px; height: 2px; background: var(--acc); }
+.bar-nav a.on::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 8px; height: 2px; background: var(--acc); }
 .theme { display: inline-flex; border: 1px solid var(--rule-2); }
 .theme button { height: 34px; padding: 0 10px; border: 0; background: none; cursor: pointer; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .theme button + button { border-left: 1px solid var(--rule-2); }
@@ -306,6 +308,9 @@ textarea.input { resize: vertical; line-height: 1.45; }
 /* =========================================================
    RESPONSIVE (shared)
    ========================================================= */
+@media (max-width: 1360px) {
+  .bar-status { display: none; }
+}
 @media (max-width: 1080px) {
   .bar-nav { display: none; }
 }

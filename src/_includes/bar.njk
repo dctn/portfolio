@@ -5,7 +5,7 @@
   {%- else %}<span class="bar-status" aria-hidden="true"></span>{%- endif %}
   {%- if nav %}
   <nav class="bar-nav mono" aria-label="{{ site.navAria }}">
-    {%- for n in site.nav %}<a href="#{{ n.id }}" title="{{ n.label }}"><span class="sr-only">{{ n.label }}</span><span aria-hidden="true">{{ n.n }}</span></a>{% endfor %}
+    {%- for n in site.nav %}<a href="#{{ n.id }}" title="{{ n.label }}"><span class="n">{{ n.n }}</span><span class="l">{{ n.short }}</span></a>{% endfor %}
   </nav>
   {%- endif %}
   <div class="theme" role="radiogroup" aria-label="{{ site.theme.aria }}">

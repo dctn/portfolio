@@ -61,32 +61,38 @@
     {
       "n": "01",
       "id": "model",
-      "label": "Model"
+      "label": "Model",
+      "short": "Model"
     },
     {
       "n": "02",
       "id": "query",
-      "label": "Query the work"
+      "label": "Query the work",
+      "short": "Work"
     },
     {
       "n": "03",
       "id": "card",
-      "label": "Model card"
+      "label": "Model card",
+      "short": "Model card"
     },
     {
       "n": "04",
       "id": "fit",
-      "label": "Fit"
+      "label": "Fit",
+      "short": "Fit"
     },
     {
       "n": "05",
       "id": "videos",
-      "label": "Videos"
+      "label": "Videos",
+      "short": "Videos"
     },
     {
       "n": "06",
       "id": "request",
-      "label": "Request"
+      "label": "Request",
+      "short": "Contact"
     }
   ],
   "navAria": "Sections",
