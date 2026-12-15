@@ -1,0 +1,6 @@
+/* 404 — out of distribution */
+.nf { padding-top: calc(var(--bar-h) + clamp(48px, 8vw, 110px)); padding-bottom: 100px; }
+.nf-h { max-width: 12ch; }
+.nf-fig { margin: 36px 0 8px; max-width: 760px; }
+.nf-fig canvas { width: 100%; height: clamp(160px, 24vw, 240px); display: block; }
+.nf-fig figcaption { margin-top: 10px; color: var(--acc); }

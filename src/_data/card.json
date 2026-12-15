@@ -1,0 +1,234 @@
+{
+  "num": "03",
+  "label": "Model card",
+  "labelDim": "· for recruiters",
+  "h": "The model, <em class=\"serif\">documented.</em>",
+  "portrait": {
+    "src": "portrait.webp",
+    "w": 711,
+    "h": 673,
+    "alt": "H. Maheswara in a dark blazer, smiling",
+    "fig": "fig. 03",
+    "cap": "the model, unretouched"
+  },
+  "file": "h.maheswara · model card",
+  "viewAria": "Model card view",
+  "views": [
+    {
+      "v": "card",
+      "label": "Card"
+    },
+    {
+      "v": "json",
+      "label": "JSON"
+    }
+  ],
+  "rows": [
+    {
+      "k": "name",
+      "v": "H. Maheswara"
+    },
+    {
+      "k": "version",
+      "v": "Final year, B.Sc. Artificial Intelligence & Machine Learning, SRM Institute of Science & Technology (2024–2027)"
+    },
+    {
+      "k": "location",
+      "v": "Chennai, India"
+    },
+    {
+      "k": "fine-tuned on",
+      "list": "experience"
+    },
+    {
+      "k": "roles",
+      "list": "roles"
+    },
+    {
+      "k": "evaluation",
+      "v": "Best Paper, AI-SDSC'25 (Dec 2025) — “AI-Driven Early Detection of Student Mental Health Risks”"
+    },
+    {
+      "k": "projects",
+      "list": "projects"
+    },
+    {
+      "k": "intended use",
+      "v": "AI/ML or full-stack internships and roles. Also freelance: websites, online stores, bookings and WhatsApp automation for local businesses."
+    },
+    {
+      "k": "skills",
+      "list": "skills"
+    },
+    {
+      "k": "limitations",
+      "v": "Still a student until 2027. Best emotion model so far: 67% test accuracy."
+    }
+  ],
+  "experience": [
+    {
+      "org": "IBT Aura Pvt Ltd",
+      "role": "AI & ML Engineering Intern",
+      "when": "Jul 2026 – Present",
+      "items": [
+        {
+          "t": "Clarus Health Android app (Kotlin, Jetpack Compose, Health Connect)",
+          "link": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=us.adarna.clarus"
+        },
+        {
+          "t": "Product website: Lighthouse accessibility 87 → 100, SEO 92 → 100"
+        },
+        {
+          "t": "A 2-minute browser game with share cards and a leaderboard; the server re-scores every run",
+          "link": "Attention Test",
+          "url": "https://adarna.us/attention-test"
+        }
+      ]
+    },
+    {
+      "org": "Critic Tech",
+      "role": "Backend Developer",
+      "when": "Mar 2025 – Jun 2026",
+      "items": [
+        {
+          "t": "Built and ran 15+ live Django e-commerce sites: backend, custom pricing engines (per unit, per inch, add-ons) and deployment."
+        },
+        {
+          "t": "Built UpChatz, WhatsApp automation for businesses (launching soon)"
+        }
+      ]
+    },
+    {
+      "org": "MockZen & CampusFest",
+      "role": "Founder",
+      "when": "2025 –",
+      "items": [
+        {
+          "t": "MockZen: AI mock interviews, 40+ paying users"
+        },
+        {
+          "t": "CampusFest: college events, 100+ users at its first live event"
+        }
+      ]
+    },
+    {
+      "org": "Leads and Leads",
+      "role": "Web Developer Intern",
+      "when": "May – Jun 2025",
+      "items": [
+        {
+          "t": "Django + PostgreSQL e-commerce with Razorpay"
+        }
+      ]
+    },
+    {
+      "org": "Freelance",
+      "role": "Web developer",
+      "when": "since Jan 2025",
+      "items": [
+        {
+          "t": "Sites and stores for local businesses"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "k": "languages",
+      "v": "Python, SQL, JavaScript, Kotlin"
+    },
+    {
+      "k": "ml",
+      "v": "PyTorch, TensorFlow, scikit-learn, XGBoost"
+    },
+    {
+      "k": "llm",
+      "v": "LangChain, RAG, FAISS, ChromaDB, LoRA, DeepEval"
+    },
+    {
+      "k": "web",
+      "v": "Django, Django REST, Celery, PostgreSQL, Razorpay"
+    },
+    {
+      "k": "ops",
+      "v": "AWS, Docker, MLflow, Evidently"
+    }
+  ],
+  "education": {
+    "t": "B.Sc. Artificial Intelligence & Machine Learning",
+    "org": "SRM Institute of Science & Technology, Chennai",
+    "when": "2024 – 2027"
+  },
+  "award": {
+    "t": "Best Paper, AI-SDSC'25",
+    "sub": "National Conference on AI for Sustainable Development & Smart Cities · Dec 2025",
+    "url": "https://github.com/dctn/mental_health_analysis",
+    "link": "code"
+  },
+  "plainWork": [
+    {
+      "t": "MockZen",
+      "v": "AI mock interviews · 40+ paying users"
+    },
+    {
+      "t": "CampusFest",
+      "v": "college events · 100+ users at its first live event"
+    },
+    {
+      "t": "Phishing-URL detection",
+      "v": "ML pipeline · test F1 0.973 (precision 0.975, recall 0.971)"
+    },
+    {
+      "t": "Sales forecasting",
+      "v": "10 stores × 50 items · R² 0.92, MAE ≈ 15"
+    },
+    {
+      "t": "Emotion CNN",
+      "v": "transfer learning on FER-2013 · 67% test accuracy, six versions"
+    },
+    {
+      "t": "Customer churn ANN",
+      "v": "83% validation accuracy"
+    },
+    {
+      "t": "LSTM next-word model",
+      "v": "built from scratch in PyTorch · spotted overfitting in the curves; fixes: smaller vocabulary, dropout, shorter sequences"
+    },
+    {
+      "t": "Applied GenAI",
+      "v": "refund agent (DeepEval), RAG with FAISS + retrieval eval, LoRA fine-tune"
+    },
+    {
+      "t": "UpChatz",
+      "v": "WhatsApp automation · launching soon"
+    },
+    {
+      "t": "Client sites",
+      "v": "15+ live e-commerce sites at Critic Tech",
+      "links": [
+        {
+          "t": "Advent Tours",
+          "url": "https://adventtours.co.in"
+        },
+        {
+          "t": "Vamsi's Woodside",
+          "url": "https://vamsiswoodside.com"
+        }
+      ]
+    }
+  ],
+  "freelance": [
+    "Business website — hotel, travel, shop, clinic",
+    "Online store with Razorpay payments and custom pricing",
+    "Booking & enquiry systems",
+    "WhatsApp automation — orders, replies, follow-ups",
+    "AI on your documents — a chatbot that answers from your files"
+  ],
+  "linksK": "on file",
+  "roles": [
+    {
+      "t": "Club Representative, Talent Club, SRM Institute of Science & Technology"
+    }
+  ]
+}

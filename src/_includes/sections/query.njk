@@ -1,0 +1,83 @@
+{#- 02 · Query the work. OWNER: query worker (see CONTRACT.md). JS (query.js) enhances; without JS the "All work" list below reads on its own. #}
+{%- set U = work.ui -%}
+<section class="sec" id="query" data-section="query" aria-labelledby="query-h">
+  {% set d = { num: work.num, label: work.label, h: work.h, sub: work.sub, hid: 'query-h' } %}{% include "sec-head.njk" %}
+  <div class="sec-body wrap">
+    <div class="q-live">
+      <div class="q-grid">
+        <div class="q-console rv">
+          <form class="q-form" role="search" autocomplete="off">
+            <label class="label q-label" for="q-in">{{ U.inputLabel }}</label>
+            <div class="q-field">
+              <span class="q-prompt mono" aria-hidden="true">{{ U.prompt }}</span>
+              <input class="q-input" id="q-in" name="q" type="text" value="{{ work.defaultQuery }}" placeholder="{{ U.inputPh }}" spellcheck="false" enterkeyhint="search" autocomplete="off">
+              <button class="btn-solid q-go" type="submit">{{ U.go }}</button>
+            </div>
+          </form>
+          <p class="q-vec mono" aria-live="polite">{{ U.vecEmpty }}</p>
+          <div class="chips q-suggest" role="group" aria-label="{{ U.suggestAria }}">
+            {%- for s in work.suggest %}
+            <button type="button" class="chip" data-q="{{ s }}" aria-pressed="{{ 'true' if s == work.defaultQuery else 'false' }}">{{ s }}</button>
+            {%- endfor %}
+          </div>
+          <div class="q-reshead">
+            <span class="label">{{ U.nearest }} <b data-kv>{{ U.kDefault }}</b></span>
+            <div class="q-step" role="group" aria-label="{{ U.kAria }}">
+              <button type="button" data-k="-1" aria-label="{{ U.kDown }}">−</button>
+              <span class="mono" aria-live="polite">{{ U.kLabel }} = <b data-kv>{{ U.kDefault }}</b></span>
+              <button type="button" data-k="1" aria-label="{{ U.kUp }}">+</button>
+            </div>
+          </div>
+          <ol class="q-results" aria-label="{{ U.resultsAria }}"></ol>
+        </div>
+
+        <figure class="panel q-map rv">
+          <div class="panel-top">
+            <span>{{ U.mapTitle }} <span class="dim">{{ U.mapMeta | fill({ n: work.items.length, d: work.dims.length }) }}</span></span>
+            <div class="q-zoom" role="group" aria-label="{{ U.zoomAria }}">
+              <button type="button" data-z="in" aria-label="{{ U.zoomIn }}">+</button>
+              <button type="button" data-z="out" aria-label="{{ U.zoomOut }}">−</button>
+              <button type="button" data-z="fit" class="mono">{{ U.zoomFit }}</button>
+            </div>
+          </div>
+          <div class="q-canvas">
+            <canvas class="q-cv" tabindex="0" aria-label="{{ U.mapAria }}"></canvas>
+            <p class="q-hint mono" aria-hidden="true">{{ U.wheelHint }}</p>
+          </div>
+          <figcaption class="q-mapfoot mono">
+            <span class="q-legend"><span><i class="g-work"></i>{{ U.legend.work }}</span><span><i class="g-svc"></i>{{ U.legend.service }}</span><span><i class="g-tool"></i>{{ U.legend.tool }}</span><span><i class="g-rec"></i>{{ U.legend.record }}</span><span class="dim">{{ U.keysHint }}</span></span>
+            <span class="dim">{{ U.mapNote }}</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="q-deck" role="region" aria-label="{{ U.deckAria }}">
+        <p class="q-swipe mono dim" aria-hidden="true">{{ U.deckSwipe }}</p>
+        <div class="q-deck-track"></div>
+        <div class="q-deck-nav"></div>
+      </div>
+
+      <article class="q-case" aria-label="{{ U.caseAria }}"><p class="q-empty mono">{{ U.caseIdle }}</p></article>
+    </div>
+
+    <details class="q-all" open>
+      <summary><span class="q-all-h">{{ U.allH }}</span> <span class="dim">{{ U.allSub }}</span> <span class="mono dim q-all-n">{{ U.allCount | fill({ n: (work.items | length) - (work.items | where('kind', 'tool') | length) }) }}</span></summary>
+      {%- for c in ['products', 'models', 'shops', 'content', 'core'] %}
+      <h3 class="label q-all-c">{{ work.clusters[c].long }}</h3>
+      <ul class="q-all-list">
+        {%- for it in work.items | where('cluster', c) %}{% if it.kind != 'tool' %}
+        <li>
+          <div class="q-all-t"><b>{{ it.title }}</b>{% if it.result %} <span class="mono acc">{{ it.result }}</span>{% endif %}</div>
+          {%- if it.short %}<p>{{ it.short }}</p>{% endif %}
+          {%- if it.kicker or it.stack %}<p class="mono dim">{{ it.kicker }}{% if it.kicker and it.stack %} · {% endif %}{{ it.stack }}</p>{% endif %}
+          <div class="q-all-a">
+            {%- if it.url %}<a class="link" href="{{ it.url }}" target="_blank" rel="noopener">{{ it.linkLabel or U.openLive }} <span aria-hidden="true">{{ U.ext }}</span></a>{% endif %}
+            <button type="button" class="btn-line btn-sm" data-open="{{ it.id }}" hidden>{{ U.allOpen }}</button>
+          </div>
+        </li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endfor %}
+    </details>
+  </div>
+</section>

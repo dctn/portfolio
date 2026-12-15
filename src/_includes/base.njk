@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}" data-theme="{{ site.themeDefault }}" data-theme-pref="{{ site.themeDefault }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ pageTitle or site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="theme-color" content="#0c0d0f" id="theme-color">
+<meta property="og:title" content="{{ pageTitle or site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.siteUrl }}">
+<meta property="og:image" content="{{ site.siteUrl }}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="H. Maheswara: AI & ML student who builds and ships real products">
+<meta name="twitter:card" content="summary_large_image">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="{{ '/assets/icons/favicon.ico' | url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | url }}">
+<link rel="manifest" href="{{ '/assets/site.webmanifest' | url }}">
+<script>
+/* pre-paint: theme (no flash; dark unless the visitor picked one), js flag, loader on/off */
+(function () {
+  var d = document.documentElement, def = '{{ site.themeDefault }}', pref = def;
+  try { pref = localStorage.getItem('{{ site.themeKey }}') || def; } catch (e) {}
+  if (['auto', 'light', 'dark'].indexOf(pref) < 0) pref = def;
+  var dark = pref === 'dark' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  d.dataset.themePref = pref; d.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('theme-color').content = dark ? '#0c0d0f' : '#f3f1eb';
+  d.classList.add('js');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm || /[?&]noloader\b/.test(location.search) || !{{ 'true' if loader else 'false' }}) d.classList.add('no-loader');
+})();
+</script>
+<link rel="preload" href="{{ '/assets/fonts/archivo-normal-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-normal-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | url }}">
+{%- for s in sections or [] %}
+<link rel="stylesheet" href="{{ ('/assets/css/sections/' + s + '.css') | url }}">
+{%- endfor %}
+{%- for c in extraCss or [] %}
+<link rel="stylesheet" href="{{ c | url }}">
+{%- endfor %}
+<script type="module" src="{{ '/assets/js/app.js' | url }}"></script>
+</head>
+<body class="{{ bodyClass }}">
+<a class="skiplink" href="#content">{{ site.skipLink }}</a>
+{{ content | safe }}
+{#- one JSON payload for every module: the same data the templates rendered #}
+<script type="application/json" id="site-data">{{ {
+  base: '/' | url,
+  site: site, hero: hero, work: work, card: card, fit: fit, videos: videos, request: request
+} | json | safe }}</script>
+</body>
+</html>

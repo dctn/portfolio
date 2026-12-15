@@ -1,0 +1,17 @@
+/* /plain/ page + print as a one-page CV */
+.page-plain .plain-page { padding-top: calc(var(--bar-h) + 24px); padding-bottom: 80px; }
+.page-plain .plain-page-in { max-width: 760px; }
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  html, html[data-theme] { --bg: #fff; --bg-3: #fff; --ink: #000; --ink-2: #222; --ink-3: #444; --rule: #ccc; --acc: #1d3bd6; color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 9.6pt; line-height: 1.32; }
+  .bar, .skiplink, .no-print, .foot { display: none !important; }
+  .page-plain .plain-page { padding: 0; max-width: none; }
+  .pv-h { font-size: 22pt; margin: 0 0 2pt; }
+  .pv-lede { font-size: 9.6pt; }
+  .pv h3 { margin: 7pt 0 1pt; font-size: 7.6pt; }
+  .pv-list li { padding: 1.6pt 0; border-bottom: .5pt solid #ddd; break-inside: avoid; }
+  .pv-list .sub { font-size: 8.6pt; }
+  .ph { min-height: 0; padding: 0 4pt; font-size: 6.6pt; }
+  a { color: #000; text-decoration: none; }
+}

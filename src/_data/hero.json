@@ -1,0 +1,79 @@
+{
+  "loader": {
+    "aria": "Loading: a small model is training",
+    "id": "h.maheswara",
+    "idDim": "training run",
+    "skip": "Skip",
+    "epoch": "epoch",
+    "of": "of",
+    "target": 2026,
+    "caption": "2-8-1 mlp · sample data",
+    "loss": "loss",
+    "log": {
+      "init": "init weights · seed 2026 · 72 sample points · batch 24",
+      "early": "epoch {e} · mini-batch adam, lr 0.006",
+      "late": "epoch {e} · loss still falling · boundary bending",
+      "done": "converged · loss {l} · handing over to fig. 01"
+    },
+    "epochAxis": "epoch · log scale"
+  },
+  "name": "MAHESWARA",
+  "num": "01",
+  "label": "Model",
+  "fig": "fig. 01 —",
+  "figMath": "p(maheswara | x)",
+  "readout": {
+    "step": "step",
+    "loss": "loss",
+    "acc": "acc"
+  },
+  "fieldAria": "A classifier trained live in your browser. Its decision boundary forms the name Maheswara. Click or tap to add a training point; drag to paint several. Keyboard: arrow keys move the cursor, Enter adds a point, X switches the label, Backspace undoes.",
+  "fieldRole": "trainable classifier",
+  "fieldHelp": "Your points are training data. The model retrains after every change and the readout below says what it now predicts.",
+  "axisX": "x₁ →",
+  "axisY": "↑ x₂",
+  "hintPointer": "Click or drag on the field to add your own data.",
+  "hintTouch": "Tap the field to add your own data.",
+  "toolsAria": "Your next point is labelled",
+  "tools": [
+    {
+      "v": "1",
+      "label": "Him",
+      "sw": "pos"
+    },
+    {
+      "v": "0",
+      "label": "Not him",
+      "sw": "neg"
+    },
+    {
+      "v": "erase",
+      "label": "Erase",
+      "sw": "erase"
+    }
+  ],
+  "draw": "Draw mode",
+  "drawOn": "Drawing — tap to stop",
+  "undo": "Undo",
+  "reset": "Retrain on his data",
+  "predict": "model.predict()",
+  "predictAria": "Predicted: {said}",
+  "predictNone": "Predicted: not yet trained",
+  "identity": "identity",
+  "yourPoints": "· your points",
+  "verdict": {
+    "training": "Training on his data. Give it a second.",
+    "converged": "Converged. Nobody typed this name — it was learned from {n} points.",
+    "still": "Still him. Your {n} {points} moved the edges a little.",
+    "point": "point",
+    "points": "points",
+    "mostly": "Mostly him. Your {n} points changed its mind about a few letters.",
+    "outvoted": "Your points changed the answer. That's how a model learns from new data. Retrain on his data?"
+  },
+  "announce": "Model converged. Predicts {said}. Identity {id}. {verdict}",
+  "headline": "Learns something. Ships it for real people. <em class=\"serif\">Measures</em> whether it worked.",
+  "side": "H. Maheswara — final-year AI & ML student at SRM, Chennai. AI & ML Engineering Intern at IBT Aura (Jul 2026 – Present), built and ran 15+ live e-commerce sites at Critic Tech, Best Paper at AI-SDSC'25. Looking for AI/ML or full-stack roles; also takes freelance projects.",
+  "cta": "Query the work",
+  "linksAria": "For recruiters",
+  "email": "Email"
+}

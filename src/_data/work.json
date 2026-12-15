@@ -1,0 +1,1916 @@
+{
+  "num": "02",
+  "label": "Query the work",
+  "h": "Ask the work a <em class=\"serif\">question.</em>",
+  "sub": "Every project is a vector. Type what you're hiring for: the probe finds the nearest work and scores it by cosine similarity. Open one to see how it was trained, checkpoints and misses included.",
+  "ui": {
+    "inputLabel": "What are you looking for?",
+    "inputPh": "e.g. ML internship",
+    "prompt": ">",
+    "go": "Query",
+    "suggestAria": "Example queries",
+    "vecEmpty": "type a need — the query becomes a vector",
+    "vecNone": "no known terms — try “intern”, “forecast”, “django”, “store”",
+    "vecExpansion": "+ expansion",
+    "kLabel": "k",
+    "kDown": "Fewer results",
+    "kUp": "More results",
+    "nearest": "nearest",
+    "resultsAria": "Nearest work, ranked by similarity",
+    "resultsEmpty": "Nothing above 0.06 similarity. No close match for that yet.",
+    "resultsIdle": "Pick an example above, or type your own.",
+    "simAria": "{title}, similarity {s}. Open case study.",
+    "mapAria": "Map of his work. Each dot is a project; nearby dots are similar. Use the ranked list to open a project.",
+    "mapNote": "Positions are hand-arranged by cluster, not a learned projection. Scores are real cosine similarities over a 41-term vocabulary.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomFit": "Fit",
+    "kNearest": "k = {k} nearest",
+    "probeLabel": "q: “{q}”",
+    "deckAria": "Clusters — swipe sideways",
+    "deckShow": "Show {name}",
+    "deckEmpty": "Type a need above — the nearest work appears here, then swipe through each cluster.",
+    "deckSwipe": "swipe for clusters →",
+    "caseAria": "Case study",
+    "caseIdle": "Open any result to unfold its case study here.",
+    "simTo": "similarity to “{q}”",
+    "nn": "nearest neighbours",
+    "usedIn": "used most in",
+    "carry": "Carry this into the request",
+    "carried": "Added to the request ✓",
+    "openLive": "Open",
+    "logH": "training log",
+    "logMissMark": "◂ kept in the log",
+    "whatK": "what",
+    "builtK": "also built",
+    "stackK": "stack",
+    "resultK": "result",
+    "svcBuild": "What he'd build",
+    "svcFor": "for {for}",
+    "svcUse": "Use this in the request",
+    "svcProof": "Proof nearby — real work",
+    "videoLink": "See how one is made in 05",
+    "close": "Close case study",
+    "allH": "All work",
+    "allSub": "The same index, as a plain list.",
+    "kDefault": 5,
+    "kAria": "How many neighbours (k)",
+    "kVal": "k = {k}",
+    "mapTitle": "fig. 02 · the work as vectors",
+    "mapMeta": "{n} points · {d} dims",
+    "zoomAria": "Map zoom",
+    "wheelHint": "Click the map first, then scroll to zoom · or Ctrl + scroll",
+    "keysHint": "keys: arrows pan · + − zoom · 0 fit",
+    "legend": {
+      "work": "work",
+      "service": "service",
+      "tool": "tool",
+      "record": "record"
+    },
+    "clusterCap": "n = {n} · {note}",
+    "deckSub": "n = {n}",
+    "svcKick": "Service · freelance, for local businesses",
+    "toolKick": "Tools he uses",
+    "ckH": "checkpoint history",
+    "ckLoad": "> load ckpt · {id}",
+    "ckFinal": "◂ final",
+    "ext": "↗",
+    "aboutCard": "Read the model card in 03",
+    "aboutRequest": "Write to him in 06",
+    "reelNear": "the work this video sits next to",
+    "allCount": "{n} items",
+    "allOpen": "Open",
+    "carryTitle": "Searched “{q}”",
+    "carryQuery": "Searched: “{q}”",
+    "carryOpened": "Opened: {title} · {result}",
+    "carryNearest": "Nearest work: {list}",
+    "carrySvc": "Service: {title} · for {for}",
+    "carryProof": "Proof nearby: {list}",
+    "curveTrain": "train",
+    "curveVal": "validation",
+    "curveX": "epochs →",
+    "curveY": "loss",
+    "curveAria": "Illustrative loss curves: training loss keeps falling while validation loss turns up, the sign of overfitting."
+  },
+  "clusters": {
+    "products": {
+      "name": "products",
+      "long": "Products",
+      "label": [
+        0.18,
+        -1.06
+      ],
+      "note": "things people use and pay for"
+    },
+    "models": {
+      "name": "models",
+      "long": "Models & ML",
+      "label": [
+        0.86,
+        -0.18
+      ],
+      "note": "measured, not guessed"
+    },
+    "shops": {
+      "name": "shops",
+      "long": "Shops & sites",
+      "label": [
+        -0.8,
+        -0.6
+      ],
+      "note": "sites, stores, bookings"
+    },
+    "content": {
+      "name": "content",
+      "long": "Content",
+      "label": [
+        -0.4,
+        0.4
+      ],
+      "note": "explaining it in Tamil"
+    },
+    "core": {
+      "name": "record & tools",
+      "long": "Record & tools"
+    }
+  },
+  "deckOrder": [
+    "products",
+    "models",
+    "shops",
+    "content"
+  ],
+  "suggest": [
+    "ML internship",
+    "RAG / LLM work",
+    "full-stack Django",
+    "shipped products",
+    "data pipelines",
+    "Android app",
+    "online store",
+    "WhatsApp orders"
+  ],
+  "defaultQuery": "ML internship",
+  "defaultOpen": "mockzen",
+  "dims": [
+    "store",
+    "payment",
+    "pricing",
+    "web",
+    "booking",
+    "travel",
+    "hotel",
+    "whatsapp",
+    "chat",
+    "automation",
+    "business",
+    "interview",
+    "hire",
+    "education",
+    "events",
+    "product",
+    "forecast",
+    "timeseries",
+    "classify",
+    "security",
+    "vision",
+    "emotion",
+    "llm",
+    "rag",
+    "agent",
+    "finetune",
+    "mlops",
+    "churn",
+    "mobile",
+    "perf",
+    "health",
+    "audio",
+    "research",
+    "video",
+    "tamil",
+    "explain",
+    "python",
+    "django",
+    "deploy",
+    "ml",
+    "nlp"
+  ],
+  "lexicon": {
+    "words": {
+      "store": "store shop shops ecommerce estore sell selling cart catalogue catalog retail boutique dress clothes inventory merchandise",
+      "payment": "payment payments pay razorpay upi checkout wallet billing invoice",
+      "pricing": "price prices pricing quote quotation rates inch addons add-ons",
+      "web": "website websites site sites web landing page pages domain frontend html css javascript lighthouse seo accessibility",
+      "booking": "booking bookings book reservation reservations reserve appointment appointments enquiry enquiries inquiry inquiries slots schedule",
+      "travel": "travel tour tours trip trips agency holiday holidays trek travels tourism",
+      "hotel": "hotel hotels resort resorts stay stays rooms room homestay villa lodge yercaud",
+      "whatsapp": "whatsapp wa",
+      "chat": "chat chats chatbot chatbots bot bots reply replies conversation support assistant",
+      "automation": "automate automation automated automatic workflow workflows followup followups follow-up repetitive",
+      "business": "business businesses owner owners local company client clients sme restaurant clinic bakery salon customers customer freelance",
+      "interview": "interview interviews mock resume cv placement",
+      "hire": "hire hiring intern internship internships job jobs recruit recruiter recruiting role roles candidate fresher graduate",
+      "education": "college colleges campus student students learning learn exam exams university srm course",
+      "events": "event events fest fests registration registrations ticket tickets qr checkin check-in certificate certificates",
+      "product": "product products saas startup founder users launch launched ship shipped shipping paying",
+      "forecast": "forecast forecasting forecasts predict prediction predictions demand sales future",
+      "timeseries": "timeseries trend trends daily weekly lag seasonality",
+      "classify": "classification classifier classify detect detection accuracy f1 precision recall",
+      "security": "phishing fraud security url urls spam scam malicious cyber",
+      "vision": "image images vision cnn face faces camera webcam photo photos opencv",
+      "emotion": "emotion emotions mood feelings mental wellbeing",
+      "llm": "llm llms genai gpt langchain groq prompt prompts generative",
+      "rag": "rag retrieval search documents document docs knowledge embeddings embedding vector vectors faiss chroma chromadb semantic pdf pdfs",
+      "agent": "agent agents tools tool refund deepeval",
+      "finetune": "lora finetune finetuning fine-tune tinyllama",
+      "mlops": "mlops mlflow drift evidently pipeline pipelines etl monitoring",
+      "churn": "churn retention leaving",
+      "mobile": "android kotlin compose jetpack mobile play",
+      "perf": "fast faster speed performance optimise optimize optimisation slow",
+      "health": "health attention wellness",
+      "audio": "audio voice spoken speech",
+      "research": "paper papers research publication conference award study",
+      "video": "video videos reel reels youtube instagram content channel shorts creator",
+      "tamil": "tamil tanglish chennai india tamilnadu tnpsc",
+      "explain": "explain explainer explainers teach teaching tutorial tutorials",
+      "python": "python numpy scipy pandas script scripts playwright",
+      "django": "django backend api apis rest postgres postgresql database databases drf celery",
+      "deploy": "aws docker cloud deploy deployment server servers nginx devops hosting",
+      "ml": "ml model models neural network networks ann pytorch tensorflow xgboost sklearn scikit-learn overfitting dropout",
+      "nlp": "nlp lstm rnn gru sequence sequences text language languages token tokens vocabulary nextword"
+    },
+    "extra": {
+      "ai": {
+        "llm": 0.7,
+        "ml": 0.6
+      },
+      "orders": {
+        "store": 0.6,
+        "whatsapp": 0.4,
+        "automation": 0.3
+      },
+      "order": {
+        "store": 0.6,
+        "whatsapp": 0.4,
+        "automation": 0.3
+      },
+      "online": {
+        "store": 0.6,
+        "web": 0.5
+      },
+      "app": {
+        "product": 0.5,
+        "mobile": 0.3
+      },
+      "apps": {
+        "product": 0.5,
+        "mobile": 0.3
+      },
+      "freelancer": {
+        "business": 0.6,
+        "web": 0.5
+      },
+      "restaurant": {
+        "business": 0.8,
+        "booking": 0.5,
+        "whatsapp": 0.3
+      },
+      "clinic": {
+        "business": 0.8,
+        "booking": 0.8
+      },
+      "bakery": {
+        "store": 0.6,
+        "business": 0.7,
+        "whatsapp": 0.3
+      },
+      "salon": {
+        "business": 0.8,
+        "booking": 0.8
+      },
+      "messages": {
+        "whatsapp": 0.6,
+        "chat": 0.6
+      },
+      "message": {
+        "whatsapp": 0.6,
+        "chat": 0.6
+      },
+      "data": {
+        "ml": 0.5,
+        "mlops": 0.5
+      },
+      "scientist": {
+        "ml": 0.8,
+        "hire": 0.4
+      },
+      "engineer": {
+        "hire": 0.6,
+        "ml": 0.3,
+        "django": 0.3
+      },
+      "developer": {
+        "hire": 0.5,
+        "web": 0.4,
+        "django": 0.4
+      },
+      "fullstack": {
+        "hire": 0.5,
+        "web": 0.6,
+        "django": 0.6
+      },
+      "full": {
+        "web": 0.4,
+        "django": 0.4
+      },
+      "stack": {
+        "web": 0.4,
+        "django": 0.4
+      },
+      "students": {
+        "education": 1,
+        "events": 0.3
+      },
+      "speak": {
+        "interview": 0.4,
+        "audio": 0.5
+      },
+      "practice": {
+        "interview": 0.7,
+        "education": 0.4
+      },
+      "numbers": {
+        "forecast": 0.4,
+        "ml": 0.3
+      },
+      "stock": {
+        "store": 0.5,
+        "forecast": 0.5
+      },
+      "metrics": {
+        "classify": 0.5,
+        "mlops": 0.4
+      },
+      "analytics": {
+        "forecast": 0.5,
+        "mlops": 0.4
+      },
+      "game": {
+        "product": 0.4,
+        "web": 0.3,
+        "health": 0.3
+      },
+      "leaderboard": {
+        "product": 0.3,
+        "web": 0.3
+      },
+      "who": {
+        "hire": 0.6
+      },
+      "about": {
+        "hire": 0.4
+      },
+      "measured": {
+        "classify": 0.4,
+        "mlops": 0.4,
+        "perf": 0.3,
+        "research": 0.2
+      },
+      "results": {
+        "classify": 0.4,
+        "mlops": 0.3,
+        "perf": 0.3
+      },
+      "real": {
+        "product": 0.4
+      }
+    },
+    "phrases": {
+      "time series": {
+        "timeseries": 1,
+        "forecast": 0.6
+      },
+      "machine learning": {
+        "ml": 1
+      },
+      "deep learning": {
+        "ml": 1,
+        "vision": 0.3
+      },
+      "data science": {
+        "ml": 1,
+        "mlops": 0.3
+      },
+      "mock interview": {
+        "interview": 1.2
+      },
+      "per inch": {
+        "pricing": 1
+      },
+      "online store": {
+        "store": 1.2,
+        "web": 0.4,
+        "payment": 0.3
+      },
+      "job description": {
+        "interview": 0.8
+      },
+      "small business": {
+        "business": 1.1,
+        "web": 0.3
+      },
+      "mental health": {
+        "emotion": 0.8,
+        "research": 0.5,
+        "health": 0.5
+      },
+      "customer support": {
+        "chat": 1,
+        "automation": 0.5
+      },
+      "full stack": {
+        "hire": 0.4,
+        "web": 0.7,
+        "django": 0.7
+      },
+      "web app": {
+        "web": 0.8,
+        "product": 0.4
+      },
+      "e commerce": {
+        "store": 1.2,
+        "payment": 0.4
+      },
+      "jetpack compose": {
+        "mobile": 1.2
+      },
+      "language model": {
+        "nlp": 1,
+        "ml": 0.5
+      },
+      "next word": {
+        "nlp": 1.2
+      },
+      "next-word": {
+        "nlp": 1.2
+      }
+    },
+    "stop": "a an the for my our to of and or in on with need want i we me is it be at by from some any that this can do build make get help like into how what your"
+  },
+  "items": [
+    {
+      "id": "mockzen",
+      "title": "MockZen",
+      "kind": "work",
+      "cluster": "products",
+      "x": 0.2,
+      "y": -0.62,
+      "primary": true,
+      "demo": "mockzen",
+      "kicker": "Own product · founder · 2025 –",
+      "short": "AI mock interviews that score what you actually say.",
+      "what": "Upload a resume and a job description: match score, missing skills and tailored questions. Spoken answers are recorded, transcribed and scored for relevance, accuracy, clarity and depth.",
+      "built": "In-app wallet with Razorpay, per-session AI cost tracking, vendor coupons, Google login, optional webcam cheating detection (MediaPipe).",
+      "stack": "Django · PostgreSQL · LangChain · Groq · MediaPipe",
+      "result": "40+ paying users",
+      "img": "mockzen.webp",
+      "imgW": 1400,
+      "imgH": 712,
+      "imgCap": "MockZen's interview result screen",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "in",
+            "v": "resume + job description"
+          },
+          {
+            "k": "out",
+            "v": "match score, missing skills, tailored questions"
+          },
+          {
+            "k": "answer",
+            "v": "spoken answer → transcribed → scored"
+          },
+          {
+            "k": "pay",
+            "v": "wallet · Razorpay"
+          },
+          {
+            "k": "eval",
+            "v": "40+ paying users",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "interview": 1,
+        "hire": 0.45,
+        "llm": 0.8,
+        "product": 1,
+        "payment": 0.35,
+        "education": 0.3,
+        "django": 0.4,
+        "audio": 0.3,
+        "vision": 0.15,
+        "ml": 0.3
+      }
+    },
+    {
+      "id": "campusfest",
+      "title": "CampusFest",
+      "kind": "work",
+      "cluster": "products",
+      "x": -0.04,
+      "y": -0.86,
+      "primary": true,
+      "demo": "campusfest",
+      "kicker": "Own product · founder · 2025 –",
+      "short": "A college fest from registration to certificate.",
+      "what": "Event creation, registrations, payments, QR check-in at the door and certificates sent automatically — one platform for a college fest.",
+      "stack": "Django · PostgreSQL · payments · QR",
+      "result": "100+ users at its first live event",
+      "img": "campusfest.webp",
+      "imgW": 1400,
+      "imgH": 705,
+      "imgCap": "CampusFest — event listing",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "create",
+            "v": "organisers set up the event"
+          },
+          {
+            "k": "register",
+            "v": "students sign up and pay"
+          },
+          {
+            "k": "door",
+            "v": "QR check-in"
+          },
+          {
+            "k": "after",
+            "v": "certificates, without anyone typing names"
+          },
+          {
+            "k": "eval",
+            "v": "100+ users at the first live event",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "events": 1,
+        "education": 0.8,
+        "payment": 0.45,
+        "product": 0.9,
+        "web": 0.35,
+        "booking": 0.3,
+        "django": 0.35
+      }
+    },
+    {
+      "id": "upchatz",
+      "title": "UpChatz",
+      "kind": "work",
+      "cluster": "products",
+      "x": -0.28,
+      "y": -0.6,
+      "primary": true,
+      "demo": "upchatz",
+      "kicker": "Product · built at Critic Tech · launching soon",
+      "short": "WhatsApp automation for businesses.",
+      "what": "Replies, orders and follow-ups on WhatsApp that don't wait for someone to see the phone. Built at Critic Tech; launching soon.",
+      "stack": "Django REST · Celery · Channels · React",
+      "result": "Launching soon",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "where",
+            "v": "built at Critic Tech"
+          },
+          {
+            "k": "stack",
+            "v": "Django REST, Celery, Channels, React"
+          },
+          {
+            "k": "eval",
+            "v": "not yet — launching soon",
+            "state": "miss"
+          }
+        ],
+        "note": "No user numbers yet. It isn't launched, so there is nothing to measure."
+      },
+      "vec": {
+        "whatsapp": 1,
+        "automation": 0.85,
+        "chat": 0.8,
+        "business": 0.6,
+        "product": 0.5,
+        "django": 0.45,
+        "store": 0.2
+      }
+    },
+    {
+      "id": "clarus",
+      "title": "Clarus Health — Android app",
+      "kind": "work",
+      "cluster": "products",
+      "x": 0.64,
+      "y": -0.68,
+      "primary": true,
+      "demo": "live",
+      "kicker": "IBT Aura Pvt Ltd · AI & ML Engineering Intern · Jul 2026 – Present",
+      "short": "A health app for Android, live on Google Play.",
+      "what": "Built the Android app of the health product in Kotlin with Jetpack Compose, reading data through Health Connect.",
+      "stack": "Kotlin · Jetpack Compose · Health Connect",
+      "result": "Live on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=us.adarna.clarus",
+      "linkLabel": "Clarus Health on Google Play",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "ship",
+            "v": "Android app · Kotlin, Jetpack Compose"
+          },
+          {
+            "k": "data",
+            "v": "Health Connect"
+          },
+          {
+            "k": "eval",
+            "v": "live on Google Play",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "mobile": 1,
+        "health": 0.8,
+        "product": 0.75,
+        "deploy": 0.25
+      }
+    },
+    {
+      "id": "auraweb",
+      "title": "Product website — Lighthouse",
+      "kind": "work",
+      "cluster": "products",
+      "x": 0.82,
+      "y": -0.48,
+      "primary": true,
+      "demo": "lighthouse",
+      "kicker": "IBT Aura Pvt Ltd · AI & ML Engineering Intern · Jul 2026 – Present",
+      "short": "The product's website, made accessible and findable — and measured before and after.",
+      "what": "Worked on the health product's public website. Lighthouse on the home page, before and after his changes.",
+      "stack": "HTML · CSS · JavaScript",
+      "result": "Lighthouse accessibility 87 → 100 · SEO 92 → 100",
+      "log": {
+        "title": "lighthouse · home page",
+        "chart": "ba",
+        "rows": [
+          {
+            "k": "accessibility",
+            "from": 87,
+            "to": 100
+          },
+          {
+            "k": "SEO",
+            "from": 92,
+            "to": 100
+          }
+        ]
+      },
+      "vec": {
+        "web": 1,
+        "perf": 0.85,
+        "health": 0.4,
+        "product": 0.35
+      }
+    },
+    {
+      "id": "attention",
+      "title": "Attention Test",
+      "kind": "work",
+      "cluster": "products",
+      "x": 0.98,
+      "y": -0.78,
+      "primary": true,
+      "demo": "attention",
+      "kicker": "IBT Aura Pvt Ltd · AI & ML Engineering Intern · Jul 2026 – Present",
+      "short": "A 2-minute browser game with share cards and a leaderboard.",
+      "what": "A free 2-minute attention game that runs in the browser, with share cards and a leaderboard. The server re-scores every run, so scores can't be faked from the browser.",
+      "stack": "JavaScript · Supabase",
+      "result": "Live",
+      "url": "https://adarna.us/attention-test",
+      "linkLabel": "Attention Test",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "game",
+            "v": "2 minutes, in the browser"
+          },
+          {
+            "k": "share",
+            "v": "share cards"
+          },
+          {
+            "k": "rank",
+            "v": "leaderboard"
+          },
+          {
+            "k": "trust",
+            "v": "the server re-scores every run"
+          },
+          {
+            "k": "eval",
+            "v": "live",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "health": 0.6,
+        "product": 0.45,
+        "web": 0.6,
+        "research": 0.2,
+        "education": 0.2
+      }
+    },
+    {
+      "id": "sysdesign",
+      "title": "System Design Lab",
+      "kind": "work",
+      "cluster": "products",
+      "x": 0.42,
+      "y": -0.9,
+      "kicker": "Side project",
+      "short": "An interactive tool for learning system design.",
+      "stack": "React",
+      "vec": {
+        "education": 0.8,
+        "web": 0.6,
+        "explain": 0.6,
+        "product": 0.3
+      }
+    },
+    {
+      "id": "ecom",
+      "title": "15+ live e-commerce sites",
+      "kind": "work",
+      "cluster": "shops",
+      "x": -0.62,
+      "y": -0.34,
+      "primary": true,
+      "demo": "pricing",
+      "kicker": "Critic Tech · Backend Developer · Mar 2025 – Jun 2026",
+      "short": "Built and ran 15+ live Django stores, each with its own pricing engine.",
+      "what": "Custom pricing engines — per unit, per inch, add-ons — on live Django e-commerce sites for clients. Also built UpChatz there.",
+      "stack": "Django · PostgreSQL · Razorpay · Nginx / Gunicorn",
+      "result": "15+ live e-commerce sites",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "when",
+            "v": "Mar 2025 – Jun 2026"
+          },
+          {
+            "k": "ship",
+            "v": "Django e-commerce, Razorpay"
+          },
+          {
+            "k": "pricing",
+            "v": "per unit · per inch · add-ons"
+          },
+          {
+            "k": "team",
+            "v": "backend, pricing engines, deployment"
+          },
+          {
+            "k": "eval",
+            "v": "15+ live sites",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "store": 1,
+        "pricing": 0.9,
+        "payment": 0.6,
+        "django": 0.75,
+        "business": 0.5,
+        "web": 0.45,
+        "hire": 0.15
+      }
+    },
+    {
+      "id": "advent",
+      "title": "Advent Tours",
+      "kind": "work",
+      "cluster": "shops",
+      "x": -0.98,
+      "y": -0.26,
+      "primary": true,
+      "demo": "site",
+      "kicker": "Client site · travel · live",
+      "short": "A travel company's website.",
+      "url": "https://adventtours.co.in",
+      "host": "adventtours.co.in",
+      "linkLabel": "Open the live site",
+      "img": "advent-tours.webp",
+      "imgW": 1440,
+      "imgH": 820,
+      "imgPhone": "advent-tours-phone.webp",
+      "imgCap": "Advent Tours — home page",
+      "result": "Live",
+      "vec": {
+        "travel": 1,
+        "web": 0.8,
+        "booking": 0.55,
+        "business": 0.6,
+        "whatsapp": 0.2
+      }
+    },
+    {
+      "id": "vamsis",
+      "title": "Vamsi's Woodside",
+      "kind": "work",
+      "cluster": "shops",
+      "x": -1.02,
+      "y": 0.04,
+      "primary": true,
+      "demo": "site",
+      "kicker": "Client site · resort · live",
+      "short": "A resort in Yercaud.",
+      "url": "https://vamsiswoodside.com",
+      "host": "vamsiswoodside.com",
+      "linkLabel": "Open the live site",
+      "img": "vamsis-woodside.webp",
+      "imgW": 1440,
+      "imgH": 900,
+      "imgPhone": "vamsis-woodside-phone.webp",
+      "imgCap": "Vamsi's Woodside — home page",
+      "result": "Live",
+      "vec": {
+        "hotel": 1,
+        "booking": 0.7,
+        "web": 0.8,
+        "business": 0.6,
+        "travel": 0.4
+      }
+    },
+    {
+      "id": "svc-site",
+      "title": "Business website",
+      "kind": "service",
+      "cluster": "shops",
+      "x": -0.78,
+      "y": -0.04,
+      "svc": "site",
+      "short": "For hotels, travel agencies, shops and clinics.",
+      "vec": {
+        "web": 1,
+        "business": 0.8,
+        "hotel": 0.3,
+        "travel": 0.3,
+        "booking": 0.2
+      }
+    },
+    {
+      "id": "svc-store",
+      "title": "Online store",
+      "kind": "service",
+      "cluster": "shops",
+      "x": -0.5,
+      "y": -0.1,
+      "svc": "store",
+      "short": "Razorpay payments, your own pricing rules.",
+      "vec": {
+        "store": 1,
+        "payment": 0.8,
+        "pricing": 0.6,
+        "web": 0.45,
+        "business": 0.5
+      }
+    },
+    {
+      "id": "svc-booking",
+      "title": "Bookings & enquiries",
+      "kind": "service",
+      "cluster": "shops",
+      "x": -0.84,
+      "y": 0.22,
+      "svc": "booking",
+      "short": "Rooms, tables, slots, tours.",
+      "vec": {
+        "booking": 1,
+        "hotel": 0.45,
+        "travel": 0.4,
+        "events": 0.2,
+        "web": 0.4,
+        "business": 0.55,
+        "payment": 0.2
+      }
+    },
+    {
+      "id": "svc-whatsapp",
+      "title": "WhatsApp automation",
+      "kind": "service",
+      "cluster": "shops",
+      "x": -0.46,
+      "y": -0.5,
+      "svc": "whatsapp",
+      "short": "Orders, replies, follow-ups.",
+      "vec": {
+        "whatsapp": 1,
+        "automation": 0.8,
+        "chat": 0.55,
+        "business": 0.6,
+        "store": 0.3
+      }
+    },
+    {
+      "id": "svc-ai",
+      "title": "AI on your documents",
+      "kind": "service",
+      "cluster": "models",
+      "x": 0.12,
+      "y": 0.26,
+      "svc": "ai",
+      "short": "A chatbot that answers from your own files; repetitive work automated.",
+      "vec": {
+        "rag": 0.7,
+        "chat": 0.8,
+        "llm": 0.5,
+        "automation": 0.6,
+        "business": 0.8
+      }
+    },
+    {
+      "id": "phishing",
+      "title": "Phishing-URL detection",
+      "kind": "work",
+      "cluster": "models",
+      "x": 1.02,
+      "y": -0.02,
+      "primary": true,
+      "demo": "phishing",
+      "kicker": "ML pipeline",
+      "short": "A full pipeline, not just a notebook: ingestion, validation, model selection, tracking.",
+      "what": "ETL into MongoDB, schema validation, KNN imputation and model selection, every run tracked in MLflow.",
+      "stack": "MongoDB · scikit-learn · MLflow",
+      "result": "Test F1 0.973 · precision 0.975 · recall 0.971 (RandomForest)",
+      "log": {
+        "title": "pipeline log",
+        "rows": [
+          {
+            "k": "ingest",
+            "v": "ETL → MongoDB"
+          },
+          {
+            "k": "validate",
+            "v": "schema checks"
+          },
+          {
+            "k": "impute",
+            "v": "KNN imputation"
+          },
+          {
+            "k": "select",
+            "v": "model selection, tracked in MLflow"
+          },
+          {
+            "k": "eval",
+            "v": "RandomForest · test F1 0.973 (P 0.975, R 0.971)",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "security": 1,
+        "classify": 0.85,
+        "mlops": 0.75,
+        "ml": 0.85,
+        "hire": 0.15,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "sales",
+      "title": "Sales forecasting",
+      "kind": "work",
+      "cluster": "models",
+      "x": 0.62,
+      "y": 0.12,
+      "primary": true,
+      "demo": "sales",
+      "kicker": "ML system",
+      "short": "10 stores × 50 items, daily. Drift-checked, lag-featured, XGBoost.",
+      "what": "Daily sales for 10 stores × 50 items in PostgreSQL, Evidently drift checks, XGBoost with time and lag features, tracked in MLflow.",
+      "stack": "PostgreSQL · Evidently · XGBoost · MLflow",
+      "result": "R² 0.92 · MAE ≈ 15",
+      "img": "sales-forecast.webp",
+      "imgW": 1400,
+      "imgH": 652,
+      "imgCap": "Real vs predicted sales on the test window",
+      "log": {
+        "title": "pipeline log",
+        "rows": [
+          {
+            "k": "data",
+            "v": "10 stores × 50 items, daily, in PostgreSQL"
+          },
+          {
+            "k": "check",
+            "v": "Evidently drift checks"
+          },
+          {
+            "k": "features",
+            "v": "time + lag features"
+          },
+          {
+            "k": "model",
+            "v": "XGBoost, tracked in MLflow"
+          },
+          {
+            "k": "eval",
+            "v": "R² 0.92 · MAE ≈ 15",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "forecast": 1,
+        "timeseries": 0.9,
+        "mlops": 0.7,
+        "ml": 0.85,
+        "store": 0.25,
+        "business": 0.25,
+        "hire": 0.15,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "emotion",
+      "title": "Emotion detection (CNN)",
+      "kind": "work",
+      "cluster": "models",
+      "x": 1,
+      "y": 0.44,
+      "primary": true,
+      "demo": "emotion",
+      "kicker": "Deep learning",
+      "short": "Seven emotions from a face. Six versions to get from about half right to two in three.",
+      "what": "Transfer learning from AlexNet on FER-2013, seven classes. The model is published on Kaggle, with a Streamlit app.",
+      "stack": "PyTorch · AlexNet · FER-2013 · Streamlit · Kaggle",
+      "result": "67% test accuracy",
+      "log": {
+        "title": "6 versions · test accuracy",
+        "chart": "bars",
+        "rows": [
+          {
+            "k": "v1",
+            "v": "~50",
+            "bar": 50,
+            "state": "miss",
+            "note": "early"
+          },
+          {
+            "k": "v2",
+            "v": "lower",
+            "ghost": true
+          },
+          {
+            "k": "v3",
+            "v": "lower",
+            "ghost": true
+          },
+          {
+            "k": "v4",
+            "v": "lower",
+            "ghost": true
+          },
+          {
+            "k": "v5",
+            "v": "65.6",
+            "bar": 65.6
+          },
+          {
+            "k": "v6",
+            "v": "67.0",
+            "bar": 67,
+            "state": "final"
+          }
+        ],
+        "caption": "v2–v4 were not logged with numbers, only “lower than v5”.",
+        "note": "Measured on the FER-2013 test set, after six versions."
+      },
+      "vec": {
+        "vision": 1,
+        "emotion": 0.9,
+        "classify": 0.7,
+        "ml": 0.8,
+        "hire": 0.15,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "churn",
+      "title": "Customer churn ANN",
+      "kind": "work",
+      "cluster": "models",
+      "x": 0.84,
+      "y": 0.28,
+      "demo": "churn",
+      "kicker": "Deep learning",
+      "short": "Which customers are about to leave?",
+      "stack": "ANN · Streamlit",
+      "result": "83% validation accuracy",
+      "log": {
+        "title": "training log",
+        "rows": [
+          {
+            "k": "model",
+            "v": "artificial neural network"
+          },
+          {
+            "k": "eval",
+            "v": "83% validation accuracy",
+            "state": "final"
+          },
+          {
+            "k": "ship",
+            "v": "Streamlit app"
+          }
+        ]
+      },
+      "vec": {
+        "churn": 1,
+        "classify": 0.7,
+        "ml": 0.85,
+        "business": 0.35,
+        "hire": 0.1,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "lstm",
+      "title": "LSTM next-word model",
+      "kind": "work",
+      "cluster": "models",
+      "x": 1.12,
+      "y": 0.24,
+      "primary": true,
+      "kicker": "Deep learning · Dec 2025",
+      "short": "A next-word language model built from scratch in PyTorch — including where it overfit and how to fix it.",
+      "what": "Text preparation, the training and evaluation loops, saved checkpoints and loss curves, all written by hand in PyTorch. The curves showed overfitting, and he named the fixes: a smaller vocabulary, dropout and shorter sequences.",
+      "stack": "PyTorch · LSTM",
+      "result": "Overfitting found in the curves; fixes identified",
+      "log": {
+        "title": "training curves",
+        "chart": "curve",
+        "rows": [
+          {
+            "k": "build",
+            "v": "text prep → training loop → eval loop, from scratch"
+          },
+          {
+            "k": "save",
+            "v": "checkpoints + loss curves"
+          },
+          {
+            "k": "train",
+            "v": "train loss kept falling"
+          },
+          {
+            "k": "val",
+            "v": "validation loss turned up",
+            "state": "miss",
+            "note": "overfitting"
+          },
+          {
+            "k": "fix",
+            "v": "smaller vocabulary · dropout · shorter sequences",
+            "state": "final"
+          }
+        ],
+        "caption": "Illustrative shape, not logged values.",
+        "note": "The useful result here is the diagnosis, not a score."
+      },
+      "vec": {
+        "nlp": 1,
+        "ml": 0.85,
+        "python": 0.35,
+        "hire": 0.15,
+        "classify": 0.2
+      }
+    },
+    {
+      "id": "genai",
+      "title": "Applied GenAI",
+      "kind": "work",
+      "cluster": "models",
+      "x": 0.4,
+      "y": 0.4,
+      "primary": true,
+      "demo": "rag",
+      "kicker": "LLM systems",
+      "short": "Agents, retrieval and fine-tuning — each one evaluated, not just demoed.",
+      "what": "A refund agent with tools, evaluated with DeepEval · Gmail → Postgres support automation · multi-format RAG with FAISS and a retrieval eval · a LoRA fine-tune of TinyLlama.",
+      "stack": "LangChain · FAISS · DeepEval · LoRA",
+      "log": {
+        "title": "build log",
+        "rows": [
+          {
+            "k": "agent",
+            "v": "refund agent with tools · DeepEval"
+          },
+          {
+            "k": "automate",
+            "v": "Gmail → Postgres support automation"
+          },
+          {
+            "k": "rag",
+            "v": "multi-format RAG, FAISS, retrieval eval"
+          },
+          {
+            "k": "tune",
+            "v": "LoRA fine-tune of TinyLlama"
+          }
+        ]
+      },
+      "vec": {
+        "llm": 1,
+        "rag": 0.85,
+        "agent": 0.8,
+        "finetune": 0.5,
+        "automation": 0.45,
+        "chat": 0.4,
+        "ml": 0.3,
+        "hire": 0.15,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "tnpsc",
+      "title": "Tamil exam-question search",
+      "kind": "work",
+      "cluster": "models",
+      "x": 0.26,
+      "y": 0.64,
+      "kicker": "RAG",
+      "short": "Semantic search over TNPSC exam questions, in Tamil.",
+      "stack": "ChromaDB · Streamlit",
+      "img": "genai.webp",
+      "imgW": 1200,
+      "imgH": 598,
+      "imgCap": "TNPSC retrieval system — similar questions with their similarity scores",
+      "vec": {
+        "rag": 0.9,
+        "tamil": 0.9,
+        "education": 0.7,
+        "llm": 0.4
+      }
+    },
+    {
+      "id": "paper",
+      "title": "Best Paper · AI-SDSC'25",
+      "kind": "work",
+      "cluster": "models",
+      "x": 0.74,
+      "y": 0.66,
+      "primary": true,
+      "demo": "paper",
+      "kicker": "Award · Dec 2025",
+      "short": "“AI-Driven Early Detection of Student Mental Health Risks”, at the National Conference on AI for Sustainable Development & Smart Cities.",
+      "result": "Best Paper",
+      "url": "https://github.com/dctn/mental_health_analysis",
+      "linkLabel": "The code on GitHub",
+      "log": {
+        "title": "review log",
+        "rows": [
+          {
+            "k": "venue",
+            "v": "AI-SDSC'25, national conference"
+          },
+          {
+            "k": "when",
+            "v": "Dec 2025"
+          },
+          {
+            "k": "topic",
+            "v": "student mental-health risks"
+          },
+          {
+            "k": "eval",
+            "v": "Best Paper, national conference",
+            "state": "final"
+          }
+        ]
+      },
+      "vec": {
+        "research": 1,
+        "emotion": 0.55,
+        "ml": 0.65,
+        "education": 0.45,
+        "health": 0.35,
+        "hire": 0.15
+      }
+    },
+    {
+      "id": "channel",
+      "title": "Tamil tech videos",
+      "kind": "work",
+      "cluster": "content",
+      "x": -0.38,
+      "y": 0.64,
+      "primary": true,
+      "demo": "channel",
+      "kicker": "YouTube @stranger_talkies_tech · Instagram @stranger_talkies_",
+      "short": "Tamil / Tanglish explainers on tech and AI, under 60 s, with English subtitles.",
+      "result": "100+ videos",
+      "vec": {
+        "video": 1,
+        "tamil": 0.9,
+        "explain": 0.9,
+        "llm": 0.35,
+        "ml": 0.2
+      }
+    },
+    {
+      "id": "reel-bubble",
+      "title": "Video · AI bubble vs dot-com",
+      "kind": "work",
+      "cluster": "content",
+      "x": -0.2,
+      "y": 0.92,
+      "short": "Is it 2000 again?",
+      "vec": {
+        "video": 0.7,
+        "llm": 0.6,
+        "explain": 0.6,
+        "tamil": 0.5,
+        "business": 0.2
+      }
+    },
+    {
+      "id": "reel-intern",
+      "title": "Video · Internship without a referral",
+      "kind": "work",
+      "cluster": "content",
+      "x": -0.58,
+      "y": 0.86,
+      "short": "Getting an internship without knowing anyone.",
+      "vec": {
+        "video": 0.8,
+        "hire": 0.45,
+        "explain": 0.6,
+        "tamil": 0.6
+      }
+    },
+    {
+      "id": "reelpipe",
+      "title": "Reel pipeline",
+      "kind": "work",
+      "cluster": "content",
+      "x": -0.7,
+      "y": 0.56,
+      "kicker": "Tooling",
+      "short": "His own local edit pipeline: Whisper transcript, subtitles, cut sheet, jump cuts. He reviews the cuts.",
+      "stack": "Whisper · Python",
+      "vec": {
+        "video": 0.8,
+        "automation": 0.6,
+        "audio": 0.45,
+        "python": 0.5,
+        "llm": 0.2
+      }
+    },
+    {
+      "id": "monkeytype",
+      "title": "Monkeytype typing bot",
+      "kind": "work",
+      "cluster": "content",
+      "x": -0.9,
+      "y": 0.74,
+      "kicker": "Side project · also a video",
+      "short": "A Playwright bot that types on Monkeytype.",
+      "stack": "Playwright · Python",
+      "vec": {
+        "automation": 0.7,
+        "python": 0.6,
+        "video": 0.35,
+        "explain": 0.2
+      }
+    },
+    {
+      "id": "about",
+      "title": "H. Maheswara",
+      "kind": "record",
+      "cluster": "core",
+      "x": -0.12,
+      "y": -0.06,
+      "primary": true,
+      "kicker": "The record",
+      "short": "Final-year B.Sc. AI & ML at SRM, Chennai. Open to an AI/ML or full-stack internship or job.",
+      "vec": {
+        "hire": 1,
+        "ml": 0.55,
+        "django": 0.4,
+        "education": 0.4,
+        "tamil": 0.25,
+        "research": 0.25,
+        "product": 0.3,
+        "python": 0.3
+      }
+    },
+    {
+      "id": "tool-django",
+      "title": "Django · REST · PostgreSQL",
+      "kind": "tool",
+      "cluster": "core",
+      "x": -0.34,
+      "y": -0.26,
+      "vec": {
+        "django": 1,
+        "web": 0.45,
+        "store": 0.25
+      }
+    },
+    {
+      "id": "tool-ml",
+      "title": "PyTorch · TensorFlow · scikit-learn · XGBoost",
+      "kind": "tool",
+      "cluster": "core",
+      "x": 0.54,
+      "y": -0.12,
+      "vec": {
+        "ml": 1,
+        "classify": 0.45,
+        "vision": 0.35
+      }
+    },
+    {
+      "id": "tool-llm",
+      "title": "LangChain · RAG · FAISS · ChromaDB · LoRA",
+      "kind": "tool",
+      "cluster": "core",
+      "x": 0.2,
+      "y": 0.06,
+      "vec": {
+        "llm": 0.8,
+        "rag": 0.9,
+        "finetune": 0.4
+      }
+    },
+    {
+      "id": "tool-ops",
+      "title": "AWS · Docker · MLflow · Evidently",
+      "kind": "tool",
+      "cluster": "core",
+      "x": 0.3,
+      "y": -0.3,
+      "vec": {
+        "deploy": 1,
+        "mlops": 0.8
+      }
+    },
+    {
+      "id": "tool-mobile",
+      "title": "Kotlin · Jetpack Compose",
+      "kind": "tool",
+      "cluster": "core",
+      "x": 0.5,
+      "y": -0.5,
+      "vec": {
+        "mobile": 1,
+        "product": 0.3
+      }
+    }
+  ],
+  "services": {
+    "site": {
+      "title": "Business website",
+      "for": "hotels, travel agencies, shops, clinics",
+      "build": [
+        "Pages that load fast on a phone",
+        "Rooms, tours, menu or services you can edit yourself",
+        "Enquiry button straight to WhatsApp or email",
+        "Maps and directions in one tap"
+      ],
+      "proof": [
+        "advent",
+        "vamsis"
+      ]
+    },
+    "store": {
+      "title": "Online store",
+      "for": "anyone who sells things",
+      "build": [
+        "Catalogue with your own pricing rules — per unit, per inch, add-ons",
+        "Razorpay checkout",
+        "An order list you can read on a phone",
+        "Order alerts on WhatsApp or email"
+      ],
+      "proof": [
+        "ecom",
+        "sales"
+      ]
+    },
+    "booking": {
+      "title": "Bookings & enquiries",
+      "for": "hotels, tours, clinics, salons, events",
+      "build": [
+        "Availability you control",
+        "Booking form with a deposit via Razorpay",
+        "Confirmations and reminders on WhatsApp",
+        "One list of everything booked"
+      ],
+      "proof": [
+        "vamsis",
+        "campusfest"
+      ]
+    },
+    "whatsapp": {
+      "title": "WhatsApp automation",
+      "for": "shops that live on WhatsApp",
+      "build": [
+        "Instant replies to the questions you answer every day",
+        "Orders captured into one list",
+        "Follow-ups that send themselves",
+        "A person takes over when it matters"
+      ],
+      "proof": [
+        "upchatz",
+        "ecom"
+      ]
+    },
+    "ai": {
+      "title": "AI on your own documents",
+      "for": "teams answering the same questions every day",
+      "build": [
+        "A chatbot that answers only from your documents (RAG)",
+        "Tested on real questions before it goes live",
+        "Repetitive email → database work, automated"
+      ],
+      "proof": [
+        "genai",
+        "mockzen"
+      ]
+    }
+  },
+  "demos": {
+    "mockzen": {
+      "title": "MockZen · answer scorer",
+      "tag": "DEMO · toy scorer",
+      "foot": "Toy rules running in your browser: keyword overlap, sentence length, specifics, structure. The real MockZen transcribes spoken answers and scores them with an LLM (LangChain + Groq).",
+      "qAria": "Sample question",
+      "taAria": "Sample answer, edit it",
+      "score": "Score this answer",
+      "hint": "edit the answer, then score",
+      "outOf": "/ 10 · demo",
+      "bars": [
+        "relevance",
+        "clarity",
+        "depth",
+        "structure"
+      ],
+      "filler": "basically like um actually literally stuff things",
+      "structure": "when so then because found first result which kept measured only",
+      "qs": [
+        {
+          "label": "Q1 · data",
+          "q": "Tell me about a time you used data to make a decision.",
+          "keys": "data decision measured measure metric result results analysis compared compare numbers users found chose pulled tested",
+          "a": "In a college project our event sign-ups were dropping. I pulled the registration data, compared the steps where people left, and found most of them quit at the payment page. We simplified that page, then measured again the next week — more people finished, so we kept it."
+        },
+        {
+          "label": "Q2 · RAG",
+          "q": "How would you explain RAG to a shop owner?",
+          "keys": "documents document search answer answers retrieve find question questions shop own relevant pieces chunks finds looks",
+          "a": "Imagine your shop has a folder of price lists and policies. When a customer asks a question, the system first finds the few pages that match the question, then writes an answer using only those pages. So it answers from your own documents, not from guesses."
+        }
+      ]
+    },
+    "upchatz": {
+      "title": "UpChatz · a WhatsApp order flow",
+      "tag": "DEMO · sample bakery",
+      "foot": "A scripted sample conversation showing the shape of the automation: answer, capture the order, hand over to a person. Not the UpChatz product UI.",
+      "hello": "Hi — Sample Bakery here. Ask about prices, delivery, or place an order.",
+      "quick": [
+        "Price of a 1 kg cake?",
+        "Order 1 kg chocolate cake for Saturday",
+        "yes",
+        "Talk to a person"
+      ],
+      "inAria": "Message to the sample bakery",
+      "inPh": "type a message…",
+      "send": "Send",
+      "you": "you",
+      "bot": "auto-reply",
+      "ordersH": "orders · sample",
+      "cols": [
+        "order",
+        "item",
+        "when",
+        "status"
+      ],
+      "seed": [
+        "#S-1040",
+        "½ kg vanilla",
+        "Fri",
+        "delivered"
+      ],
+      "confirmed": "confirmed",
+      "r": {
+        "confirm": "Confirmed — order {id}. We'll remind you a day before.",
+        "cancel": "No problem, cancelled. Anything else?",
+        "ask": "Got it: {item} cake for {when}. Confirm? (yes / no)",
+        "price": "1 kg chocolate ₹650 · ½ kg ₹350 (sample prices). Want to order?",
+        "deliver": "Yes, we deliver within 8 km (sample rule). Share your area and we will confirm.",
+        "human": "Handing you to the owner now. In the real flow a person takes over here.",
+        "other": "I can help with prices, delivery and orders — or type “person”."
+      }
+    },
+    "campusfest": {
+      "title": "CampusFest · QR check-in",
+      "tag": "DEMO · sample tickets",
+      "foot": "Sample tickets. In CampusFest the same flow runs on real registrations: pay → QR ticket → scan at the gate → certificate after the event.",
+      "tickets": [
+        "T-201 · Workshop",
+        "T-202 · Hackathon",
+        "T-203 · Workshop",
+        "T-204 · Quiz",
+        "T-205 · Hackathon",
+        "T-206 · Quiz"
+      ],
+      "registered": "registered · paid",
+      "checkedIn": "checked in {t}",
+      "of": "/ {n} checked in",
+      "scan": "Scan next ticket",
+      "end": "End the event",
+      "certWait": "certificates: waiting for the event to end",
+      "certDone": "certificates: {n} issued — only to people who were actually there",
+      "certMark": " · cert ✓"
+    },
+    "sales": {
+      "title": "Sales forecast · one store, one item",
+      "tag": "DEMO · sample series",
+      "foot": "A sample series generated in your browser and forecast with a simple seasonal rule, so you can see the shape. The real system: 10 stores × 50 items, XGBoost with time and lag features, drift checks in Evidently — R² 0.92, MAE ≈ 15.",
+      "aria": "Sample sales history with a forecast",
+      "history": "history",
+      "forecast": "forecast · {h} d",
+      "day": "day {n}",
+      "horizon": "horizon",
+      "horizonAria": "Forecast horizon in days",
+      "days": "{n} days",
+      "lag": "show the lag-7 feature",
+      "lagNote": "- - lag-7: same weekday last week"
+    },
+    "phishing": {
+      "title": "URL checker · 8 features",
+      "tag": "DEMO · hand-weighted rules",
+      "foot": "Hand-weighted rules on 8 URL features, for illustration. The real pipeline (ETL → MongoDB → validation → KNN imputation → model selection, tracked in MLflow) trained a RandomForest: test F1 0.973.",
+      "inAria": "A URL to check",
+      "presets": [
+        {
+          "label": "client site",
+          "url": "https://adventtours.co.in"
+        },
+        {
+          "label": "fake login",
+          "url": "http://paypa1-secure-login.verify-account.xyz/@signin"
+        },
+        {
+          "label": "github",
+          "url": "https://github.com/dctn"
+        },
+        {
+          "label": "raw IP",
+          "url": "http://192.168.4.20/bank/update.php?id=88231"
+        }
+      ],
+      "presetAria": "Sample URLs",
+      "feats": [
+        "length",
+        "subdomains",
+        "digits in host",
+        "has @",
+        "IP as host",
+        "https",
+        "bait words",
+        "hyphens"
+      ],
+      "yes": "yes",
+      "no": "no",
+      "bad": "likely phishing",
+      "ok": "looks fine",
+      "score": "score {p}"
+    },
+    "emotion": {
+      "title": "7 emotions · softmax",
+      "tag": "DEMO · toy logits",
+      "foot": "A hand-made toy over three sliders, to show what a 7-way softmax looks like. The real CNN (transfer learning from AlexNet on FER-2013) reads pixels: six versions, ~50% early → 67% test accuracy.",
+      "names": [
+        "happy",
+        "neutral",
+        "surprise",
+        "sad",
+        "angry",
+        "fear",
+        "disgust"
+      ],
+      "sliders": [
+        {
+          "k": "mouth",
+          "label": "mouth",
+          "aria": "Mouth: frown to smile"
+        },
+        {
+          "k": "brow",
+          "label": "brows",
+          "aria": "Brows: lowered to raised"
+        },
+        {
+          "k": "eyes",
+          "label": "eyes",
+          "aria": "Eyes: narrow to wide"
+        }
+      ]
+    },
+    "churn": {
+      "title": "Churn risk · one customer",
+      "tag": "DEMO · toy weights",
+      "foot": "Toy logistic weights, for illustration only. The real ANN reached 83% validation accuracy and runs as a Streamlit app.",
+      "risk": "risk of leaving · demo",
+      "bars": [
+        "stays",
+        "leaves"
+      ],
+      "contract": [
+        {
+          "v": "month",
+          "t": "monthly"
+        },
+        {
+          "v": "year",
+          "t": "yearly"
+        }
+      ],
+      "contractAria": "Contract",
+      "tenure": "tenure",
+      "tenureAria": "Tenure in months",
+      "months": "{n} mo",
+      "bill": "monthly bill",
+      "billAria": "Monthly bill in rupees",
+      "calls": "support calls",
+      "callsAria": "Support calls last month"
+    },
+    "rag": {
+      "title": "Retrieval, step by step",
+      "tag": "DEMO · made-up resort FAQ",
+      "foot": "Keyword vectors, so every step is visible. His real builds use learned embeddings (FAISS / Chroma) and check retrieval with an eval before trusting the answers.",
+      "inAria": "Ask the sample FAQ a question",
+      "qAria": "Sample questions",
+      "chunks": [
+        {
+          "t": "Check-in is from 12 noon; check-out is by 11 am.",
+          "syn": "check in checkin arrive arrival time early noon checkout leave"
+        },
+        {
+          "t": "Breakfast is included with every room.",
+          "syn": "breakfast food eat meal meals dinner lunch included"
+        },
+        {
+          "t": "Pets are allowed in the garden cottages only.",
+          "syn": "dog dogs pet pets cat cats animal bring"
+        },
+        {
+          "t": "The resort is 4 km from the bus stand; pick-up on request.",
+          "syn": "far bus stand distance km reach where pickup pick station location"
+        },
+        {
+          "t": "Cancel 3 days before arrival for a full refund.",
+          "syn": "cancel cancellation refund money back change dates"
+        },
+        {
+          "t": "The pool is open from 7 am to 7 pm.",
+          "syn": "pool swim swimming open hours"
+        }
+      ],
+      "qs": [
+        "Can I bring my dog?",
+        "When can I check in?",
+        "Do I get my money back if I cancel?",
+        "Is there a gym?"
+      ],
+      "answer": "Answer, from chunk #{n}: ",
+      "none": "Nothing in the documents matches — a good system says so instead of guessing."
+    },
+    "pricing": {
+      "title": "Pricing engine · custom banner",
+      "tag": "DEMO · sample rates",
+      "foot": "Sample rates for a made-up product. The point is the engine: per-unit, per-inch and add-on rules on one product page — the kind he built for 15+ live stores.",
+      "rule": [
+        {
+          "v": "inch",
+          "t": "per inch"
+        },
+        {
+          "v": "unit",
+          "t": "per unit"
+        }
+      ],
+      "ruleAria": "Pricing rule",
+      "qty": "quantity",
+      "qtyAria": "Quantity",
+      "w": "width",
+      "wAria": "Width in inches",
+      "hgt": "height",
+      "hAria": "Height in inches",
+      "addons": [
+        {
+          "k": "eyelets",
+          "t": "+ eyelets"
+        },
+        {
+          "k": "lamination",
+          "t": "+ lamination"
+        },
+        {
+          "k": "rush",
+          "t": "+ rush"
+        }
+      ],
+      "lUnit": "{q} × ₹180 per unit",
+      "lInch": "{w}″ × {h}″ × ₹0.35 per sq in × {q}",
+      "lEyelets": "eyelets · ₹20 each",
+      "lLamination": "lamination · +12%",
+      "lRush": "rush · +15% of total",
+      "sample": "sample"
+    },
+    "site": {
+      "tag": "LIVE SITE · screenshot",
+      "views": [
+        {
+          "v": "desktop",
+          "t": "desktop"
+        },
+        {
+          "v": "phone",
+          "t": "phone"
+        }
+      ],
+      "viewAria": "Viewport"
+    },
+    "channel": {
+      "title": "Stranger Talkies Tech",
+      "tag": "100+ VIDEOS",
+      "foot": "Tamil / Tanglish, under 60 s, English subtitles, cut with his own reel pipeline.",
+      "body": "Section 05 shows how one reel gets made, step by step."
+    },
+    "live": {
+      "tag": "LIVE"
+    },
+    "attention": {
+      "title": "Attention Test — a 10-second taste",
+      "tag": "SKETCH · not the real game",
+      "foot": "Tap the square that lights up. The real game is 2 minutes, with share cards and a leaderboard, and the server re-scores every run.",
+      "start": "Start",
+      "again": "Again",
+      "playing": "Playing…",
+      "score": "{h} hits · {m} misses",
+      "cell": "Square {n}",
+      "gridAria": "Sketch game"
+    },
+    "lighthouse": {
+      "title": "Lighthouse · home page",
+      "tag": "REAL NUMBERS · replayed",
+      "foot": "Measured with Lighthouse on the product website's home page, before and after his changes.",
+      "views": [
+        {
+          "v": "before",
+          "t": "before"
+        },
+        {
+          "v": "after",
+          "t": "after"
+        }
+      ],
+      "viewAria": "Audit"
+    },
+    "paper": {
+      "title": "The paper",
+      "tag": "AWARD · Dec 2025",
+      "venue": "AI-SDSC'25 · national conference",
+      "paperTitle": "AI-Driven Early Detection of Student Mental Health Risks",
+      "conf": "National Conference on AI for Sustainable Development & Smart Cities",
+      "stamp": "Best Paper"
+    }
+  }
+}

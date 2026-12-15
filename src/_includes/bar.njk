@@ -1,0 +1,21 @@
+<header class="bar" role="banner">
+  <a class="wordmark" href="{{ '#model' if nav else ('/' | url) }}" aria-label="{{ site.homeAria }}">{{ site.nameShort | safe }}</a>
+  {%- if nav %}
+  <p class="bar-status mono" id="bar-status" aria-hidden="true"><span class="dot"></span><span id="bar-status-t">{{ site.status.model }}</span></p>
+  {%- else %}<span class="bar-status" aria-hidden="true"></span>{%- endif %}
+  {%- if nav %}
+  <nav class="bar-nav mono" aria-label="{{ site.navAria }}">
+    {%- for n in site.nav %}<a href="#{{ n.id }}" title="{{ n.label }}"><span class="sr-only">{{ n.label }}</span><span aria-hidden="true">{{ n.n }}</span></a>{% endfor %}
+  </nav>
+  {%- endif %}
+  <div class="theme" role="radiogroup" aria-label="{{ site.theme.aria }}">
+    {%- for o in site.theme.options %}<button type="button" role="radio" data-theme-set="{{ o.v }}" aria-checked="false">{{ o.label }}</button>{% endfor %}
+  </div>
+  <button type="button" class="theme-cycle mono" id="theme-cycle" aria-label="{{ site.theme.aria }}"><span class="tc-ico" aria-hidden="true"></span><span id="theme-cycle-t">{{ site.themeDefault }}</span></button>
+  {%- if plainOverlay %}
+  <a class="plain-btn" id="plain-open" href="{{ '/plain/' | url }}" aria-haspopup="dialog" aria-controls="plain">{{ site.plainButton.label }} <span class="mono">{{ site.plainButton.mono }}</span></a>
+  {%- else %}
+  <a class="plain-btn" href="{{ '/' | url }}">{{ site.plain.back }}</a>
+  {%- endif %}
+  <span class="bar-progress" id="bar-progress" aria-hidden="true"></span>
+</header>

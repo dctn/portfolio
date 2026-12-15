@@ -1,0 +1,320 @@
+/* Section 05 "videos": a drawn 9:16 frame of how one reel gets made. Scoped under #videos; shared tokens only. */
+
+#videos .videos-grid {
+  display: grid; gap: var(--gap); align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) minmax(0, 1.25fr);
+}
+
+/* ---------- 1 · the count ---------- */
+#videos .videos-n { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+#videos .videos-n .big-num { font-size: clamp(72px, 8.4vw, 128px); }
+#videos .videos-n .serif { font-size: clamp(28px, 2.6vw, 38px); color: var(--ink); }
+#videos .videos-facts { border-top: 1px solid var(--ink); margin-bottom: 30px; }
+#videos .videos-facts li { padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); display: flex; gap: 12px; align-items: baseline; }
+#videos .videos-facts li::before { content: ""; width: 6px; height: 6px; background: var(--ink-3); flex: none; transform: translateY(-1px); }
+#videos .videos-facts li:last-child::before { background: var(--acc); }
+#videos .videos-links-k { margin-bottom: 10px; }
+#videos .videos-links { display: grid; gap: 8px; max-width: 380px; margin-bottom: 30px; }
+#videos .videos-links .btn-line .mono { color: var(--ink-3); opacity: 1; overflow: hidden; text-overflow: ellipsis; }
+#videos .videos-links .btn-line:hover .mono { color: var(--acc); }
+#videos .videos-drawn { font-size: 14.5px; max-width: 40ch; }
+
+/* ---------- 2 · the frame ---------- */
+#videos .videos-stage { display: grid; gap: 14px; }
+#videos .videos-frame {
+  --hd: 0; --pad-f: 12px;
+  position: relative; width: 100%; aspect-ratio: 9 / 16; display: grid; grid-template-rows: auto auto minmax(0, 1fr) 92px auto;
+  padding: var(--pad-f); text-align: left; cursor: pointer; overflow: hidden; border-radius: 0;
+  background: var(--bg-3); color: var(--ink); border: 1px solid var(--ink);
+  transition: border-color .5s var(--ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+#videos .videos-frame:hover { border-color: var(--acc); }
+#videos .videos-frame:hover .vf-hint { color: var(--acc); }
+#videos .videos-frame:active .vf-screen { transform: scale(.992); }
+#videos :where(.videos-frame > span) { display: block; min-width: 0; }
+
+#videos .vf-top, #videos .vf-foot { display: flex; align-items: center; gap: 8px; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+#videos .vf-top { min-height: 20px; }
+#videos .vf-step { margin-left: auto; color: var(--ink); }
+#videos .vf-tag { border: 1px solid var(--acc); color: var(--acc); padding: 1px 6px; }
+#videos .vf-rec { display: none; align-items: center; gap: 6px; color: var(--acc); }
+#videos .vf-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+#videos [data-stage="rec"] .vf-rec { display: inline-flex; }
+#videos [data-stage="rec"] .vf-tag { display: none; }
+#videos [data-stage="rec"] .vf-rec i { animation: vfBlink 1s steps(2, jump-none) infinite; }
+@keyframes vfBlink { 50% { opacity: .15; } }
+#videos .vf-topic { margin-top: 8px; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#videos .vf-topic b { color: var(--ink); font-weight: 600; }
+#videos .vf-foot { justify-content: space-between; padding-top: 8px; }
+#videos .vf-hint { color: var(--ink); transition: color .4s var(--ease); }
+
+/* the screen: every stage's drawing is stacked here; data-stage decides what shows */
+#videos .vf-screen { position: relative; margin: 10px 0; border: 1px solid var(--rule-2); background: var(--bg); overflow: hidden; transition: transform .4s var(--ease); }
+#videos .vf-screen > * { position: absolute; opacity: 0; transition: opacity .5s var(--ease), transform .7s var(--ease); }
+#videos .vf-k { display: block; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+
+#videos .vf-corners { inset: 10px; }
+#videos .vf-corners i { position: absolute; width: 14px; height: 14px; border: 0 solid var(--ink-3); }
+#videos .vf-corners i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
+#videos .vf-corners i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+#videos .vf-corners i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
+#videos .vf-corners i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+
+/* the person: line-drawn, on camera */
+#videos .vf-head { left: 13%; bottom: -1px; width: 74%; height: auto; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 100%; }
+#videos .vf-head .vf-hair { fill: var(--ink); stroke-width: 1.6; }
+html[data-theme="dark"] #videos .vf-head .vf-hair { fill: var(--rule-2); }
+#videos .vf-head .vf-eyes { stroke-width: 5; }
+#videos .vf-head .vf-brow { stroke-width: 2.6; }
+#videos .vf-head .vf-lav { stroke: var(--acc); stroke-width: 2.6; }
+#videos .vf-mouth { transform-box: fill-box; transform-origin: center; }
+#videos [data-stage="rec"] .vf-mouth { animation: vfTalk .34s steps(2, jump-none) infinite alternate; }
+@keyframes vfTalk { to { transform: scaleY(2.6); } }
+#videos [data-stage="edit"] .vf-head { animation: vfJump 2.4s steps(1, end) both; }
+@keyframes vfJump { 0% { transform: scale(1); } 20% { transform: scale(1.12); } 42% { transform: scale(1); } 62% { transform: scale(1.18) translateX(-4%); } 82% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* 01 idea */
+#videos .vf-idea { inset: 0; padding: 18px 16px; display: flex; flex-direction: column; justify-content: center; gap: 14px; transform: translateY(8px); }
+#videos .vf-idea-t { font-size: 30px; line-height: 1.02; color: var(--ink); text-wrap: balance; }
+#videos .vf-pts { display: grid; gap: 10px; }
+#videos .vf-pts > span { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; }
+#videos .vf-pts b { font-weight: 400; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#videos .vf-pts i { display: block; height: 6px; background: var(--hatch); transform-origin: left; }
+#videos .vf-pts > span:nth-child(1) i { width: 88%; background: var(--acc); }
+#videos .vf-pts > span:nth-child(2) i { width: 70%; }
+#videos .vf-pts > span:nth-child(3) i { width: 80%; }
+#videos .vf-pts > span:nth-child(4) i { width: 56%; }
+#videos [data-stage="idea"] .vf-pts i { animation: vfType .7s var(--ease) both; }
+#videos [data-stage="idea"] .vf-pts > span:nth-child(2) i { animation-delay: .12s; }
+#videos [data-stage="idea"] .vf-pts > span:nth-child(3) i { animation-delay: .24s; }
+#videos [data-stage="idea"] .vf-pts > span:nth-child(4) i { animation-delay: .36s; }
+@keyframes vfType { from { transform: scaleX(0); } }
+
+/* 03 transcript, 05 cut sheet: paper panels laid over the take */
+#videos .vf-panel { inset: 12px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; gap: 9px; background: var(--bg-3); border: 1px solid var(--rule-2); font-size: 10px; transform: translateY(8px); }
+#videos .vf-panel .vf-k { margin-bottom: 4px; }
+#videos .vf-k2 { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+#videos .vf-line { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 8px; }
+#videos .vf-line b { font-weight: 400; color: var(--ink-3); }
+#videos .vf-line i { display: block; height: 6px; background: var(--ink-2); opacity: .55; transform-origin: left; }
+#videos .vf-line:nth-of-type(1) i { width: 78%; } #videos .vf-line:nth-of-type(2) i { width: 62%; } #videos .vf-line:nth-of-type(3) i { width: 88%; }
+#videos .vf-line:nth-of-type(4) i { width: 50%; } #videos .vf-line:nth-of-type(5) i { width: 72%; } #videos .vf-line:nth-of-type(6) i { width: 64%; }
+#videos [data-stage="trans"] .vf-line i { animation: vfType .6s var(--ease) both; }
+#videos [data-stage="trans"] .vf-line:nth-of-type(2) i { animation-delay: .15s; } #videos [data-stage="trans"] .vf-line:nth-of-type(3) i { animation-delay: .3s; }
+#videos [data-stage="trans"] .vf-line:nth-of-type(4) i { animation-delay: .45s; } #videos [data-stage="trans"] .vf-line:nth-of-type(5) i { animation-delay: .6s; }
+#videos [data-stage="trans"] .vf-line:nth-of-type(6) i { animation-delay: .75s; }
+#videos .vf-cut { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--rule-2); }
+#videos .vf-cut b { font-weight: 500; color: var(--ink-3); }
+#videos .vf-cut em { font-style: normal; color: var(--acc); }
+#videos .vf-cut.is-drop span { text-decoration: line-through; color: var(--ink-3); }
+#videos .vf-cut.is-drop em { color: var(--ink-3); }
+#videos [data-stage="cuts"] .vf-cut em { animation: vfPop .5s var(--ease) both; }
+#videos [data-stage="cuts"] .vf-cut:nth-of-type(2) em { animation-delay: .15s; } #videos [data-stage="cuts"] .vf-cut:nth-of-type(3) em { animation-delay: .3s; }
+#videos [data-stage="cuts"] .vf-cut:nth-of-type(4) em { animation-delay: .45s; } #videos [data-stage="cuts"] .vf-cut:nth-of-type(5) em { animation-delay: .6s; }
+@keyframes vfPop { from { opacity: 0; transform: translateX(-6px); } }
+
+/* 06 edit: news B-roll card + motion-graphic cutaway band */
+#videos .vf-broll { left: 10px; top: 10px; width: 58%; height: 30%; background: var(--bg-2); border: 1px solid var(--ink); padding: 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; transform: translateX(-112%); }
+#videos .vf-broll .mono { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: auto; }
+#videos .vf-broll i { display: block; height: 5px; background: var(--ink-2); opacity: .5; }
+#videos .vf-broll i:nth-of-type(1) { width: 92%; height: 8px; opacity: .85; } #videos .vf-broll i:nth-of-type(2) { width: 74%; } #videos .vf-broll i:nth-of-type(3) { width: 58%; }
+#videos .vf-mg { right: 0; top: calc(30% + 20px); width: 64%; padding: 8px 10px; background: var(--ink); color: var(--bg); border-left: 4px solid var(--acc); transform: translateX(104%); display: grid; gap: 2px; }
+html[data-theme="dark"] #videos .vf-mg { background: var(--bg-2); color: var(--ink); border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
+#videos .vf-mg b { font-weight: 800; font-stretch: 75%; font-size: 17px; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+#videos .vf-mg .mono { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+
+/* 07 polish, 09 render: a spec card; 09 also a progress bar */
+#videos .vf-card { left: 12px; right: 12px; top: 12px; padding: 10px 12px; background: var(--bg-3); border: 1px solid var(--rule-2); display: grid; gap: 4px; font-size: 10px; color: var(--ink-2); transform: translateY(-6px); }
+#videos .vf-card span:first-child { color: var(--acc); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+#videos .vf-card:empty { display: none; }
+#videos .vf-bar { left: 12px; right: 12px; top: 104px; height: 6px; border: 1px solid var(--rule-2); }
+#videos .vf-bar i { position: absolute; inset: 0; background: var(--acc); transform-origin: left; }
+#videos [data-stage="render"] .vf-bar i { animation: vfType 1.6s var(--ease) both; }
+
+/* 04 subtitles: one English line under the face (sample words, labelled) */
+#videos .vf-sub { left: 6%; right: 6%; bottom: 10%; text-align: center; display: grid; justify-items: center; gap: 6px; }
+#videos .vf-sub-k { font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--bg); padding: 1px 5px; border: 1px dashed var(--rule-2); }
+#videos .vf-words { font-weight: 800; font-stretch: 75%; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+#videos .vf-words .w { display: inline-block; padding: 1px 4px; margin: 1px 0; background: var(--ink); color: var(--bg); }
+/* step 04: words light up one by one as he says them (dim before, accent while said, plain after) */
+#videos .vf-words.run .w { animation: vfWord .3s linear calc(.15s + var(--k) * .3s) both; }
+@keyframes vfWord { 0% { opacity: .22; } 1%, 99% { opacity: 1; background: var(--acc); color: var(--acc-ink); } 100% { opacity: 1; } }
+
+/* a stamp in the corner when he signs a step off */
+#videos .vf-stamp { right: 10px; top: 10px; max-width: 70%; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 7px; border: 1px solid var(--acc); color: var(--acc); background: var(--bg-3); transform: translateY(-4px); }
+#videos .vf-stamp:empty { display: none; }
+
+/* stage map */
+#videos [data-stage="idea"] .vf-idea,
+#videos [data-stage="trans"] .vf-trans,
+#videos [data-stage="cuts"] .vf-cuts,
+#videos [data-stage="polish"] .vf-card,
+#videos [data-stage="render"] .vf-card,
+#videos [data-stage="render"] .vf-bar { opacity: 1; transform: none; }
+#videos :is([data-stage="rec"], [data-stage="subs"], [data-stage="edit"], [data-stage="polish"], [data-stage="review"], [data-stage="post"]) :is(.vf-corners, .vf-head) { opacity: 1; }
+#videos :is([data-stage="trans"], [data-stage="cuts"], [data-stage="render"]) .vf-head { opacity: .12; }
+#videos :is([data-stage="subs"], [data-stage="edit"], [data-stage="polish"], [data-stage="review"], [data-stage="post"]) .vf-sub { opacity: 1; }
+#videos :is([data-stage="subs"], [data-stage="cuts"], [data-stage="review"], [data-stage="post"]) .vf-stamp { opacity: 1; transform: none; }
+#videos [data-stage="edit"] :is(.vf-broll, .vf-mg) { opacity: 1; transform: none; }
+#videos [data-stage="edit"] .vf-mg { transition-delay: .35s; }
+#videos [data-stage="cuts"] .vf-stamp { top: auto; bottom: 10px; }
+
+/* ---------- the bottom slot: mic level while recording, the timeline once there is footage ---------- */
+#videos .vf-slot { position: relative; border-top: 1px solid var(--rule-2); }
+#videos .vf-slot > span { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
+#videos .vf-empty { display: flex; align-items: center; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+#videos [data-stage="idea"] .vf-empty { opacity: 1; }
+#videos .vf-mic { display: grid; align-content: center; gap: 10px; }
+#videos .vf-mic .vf-k span { color: var(--ink-3); }
+#videos [data-stage="rec"] .vf-mic { opacity: 1; }
+#videos .vf-bars { display: flex; align-items: center; gap: 3px; height: 38px; }
+#videos .vf-bars i { flex: 1; height: 100%; background: var(--ink); transform: scaleY(.5); }
+#videos .vf-bars i:nth-child(n+14) { background: var(--acc); }
+#videos [data-stage="rec"] .vf-bars i { animation: vfLevel var(--d) var(--ease) var(--o) infinite alternate; }
+@keyframes vfLevel { from { transform: scaleY(.1); } to { transform: scaleY(.95); } }
+
+#videos .vf-tl { display: grid; align-content: center; gap: 5px; --lk: 46px; }
+#videos .videos-frame:not([data-stage="idea"]):not([data-stage="rec"]) .vf-tl { opacity: 1; }
+#videos .vf-lane { display: grid; grid-template-columns: var(--lk) 1fr; align-items: center; gap: 6px; }
+#videos .vf-lk { font-style: normal; font-family: var(--f-mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#videos .vf-ln { position: relative; height: 9px; background: var(--bg-2); }
+#videos .vf-ln > i { position: absolute; top: 0; bottom: 0; transform-origin: left; transition: transform .6s var(--ease), left .7s var(--ease), width .7s var(--ease), opacity .5s var(--ease); }
+/* cam: raw takes → drops marked at the cut sheet → closed up at the edit */
+#videos [data-lane="cam"] i { background: var(--ink-2); }
+#videos [data-lane="cam"] i.drop { background: var(--ink-2); }
+#videos .s-cuts [data-lane="cam"] i.drop { background: repeating-linear-gradient(135deg, var(--ink-3) 0 2px, transparent 2px 4px); outline: 1px solid var(--ink-3); outline-offset: -1px; }
+#videos .s-edit [data-lane="cam"] i { left: var(--l1) !important; width: var(--w1) !important; }
+#videos .s-edit [data-lane="cam"] i.drop { opacity: 0; }
+/* cutaways: B-roll (outlined) and motion graphics (accent), from the edit on */
+#videos [data-lane="cut"] i { transform: scaleX(0); }
+#videos [data-lane="cut"] i.br { background: var(--hatch); outline: 1px solid var(--ink-2); outline-offset: -1px; }
+#videos [data-lane="cut"] i.mg { background: var(--acc); }
+#videos .s-edit [data-lane="cut"] i { transform: none; }
+/* subtitles: from step 04 */
+#videos [data-lane="subs"] i { top: 2px; bottom: 2px; background: var(--ink); transform: scaleX(0); }
+#videos .s-subs [data-lane="subs"] i { transform: none; }
+/* voice: raw with noise, clean after the polish; music bed under it */
+#videos [data-lane="voice"], #videos [data-lane="music"] { display: flex; align-items: center; gap: 1px; padding: 0 1px; }
+#videos [data-lane="voice"] i, #videos [data-lane="music"] i { position: static; flex: 1; height: 100%; transform-origin: center; transition: transform .6s var(--ease); }
+#videos [data-lane="voice"] i { background: var(--ink-2); transform: scaleY(var(--r)); }
+#videos .s-polish [data-lane="voice"] i { transform: scaleY(var(--c)); }
+#videos [data-lane="music"] i { background: var(--acc); opacity: .55; transform: scaleY(0); }
+#videos .s-polish [data-lane="music"] i { transform: scaleY(var(--m)); }
+/* playhead: sweeps once at the review, parks at the end of the cut */
+#videos .vf-ph { position: absolute; top: 0; bottom: 0; left: calc(var(--lk) + 6px); right: 0; opacity: 0; pointer-events: none; }
+#videos .vf-ph::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: calc(var(--len, 80) * 1%); width: 1.5px; background: var(--acc); }
+#videos .vf-ph::after { content: ""; position: absolute; top: -2px; left: calc(var(--len, 80) * 1% - 4px); border: 5px solid transparent; border-top-color: var(--acc); }
+#videos :is([data-stage="review"], [data-stage="render"], [data-stage="post"]) .vf-ph { opacity: 1; }
+#videos [data-stage="review"] .vf-ph::before, #videos [data-stage="review"] .vf-ph::after { animation: vfPlay 2.2s linear both; }
+@keyframes vfPlay { from { left: 0; } }
+#videos [data-stage="render"] .vf-ln { opacity: .55; }
+
+/* pause the loops offscreen */
+/* a step reached while held shows its finished still (entry motion replays on Play) */
+#videos .videos-frame.still *, #videos .videos-frame.still *::before, #videos .videos-frame.still *::after { animation: none !important; }
+
+/* hold bar: how long this step stays before the next one */
+#videos .vf-prog { position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+#videos .vf-prog i { position: absolute; inset: 0; background: var(--acc); transform: scaleX(0); transform-origin: left; }
+#videos .vf-prog i.run { animation: vfHold var(--hold, 2s) linear both; }
+@keyframes vfHold { to { transform: scaleX(1); } }
+
+/* paused (by the visitor, offscreen, hidden tab, or a hovered/focused step): everything freezes where it is */
+#videos .videos-frame.is-paused *, #videos .videos-frame.is-paused *::before, #videos .videos-frame.is-paused *::after { animation-play-state: paused !important; }
+
+/* ---------- controls under the frame ---------- */
+#videos .videos-ctrl { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px 44px; align-items: center; gap: 8px; }
+html:not(.js) #videos .videos-ctrl { display: none; }
+#videos .videos-ctrl:has(.videos-play[hidden]) { grid-template-columns: minmax(0, 1fr) 44px 44px; }
+#videos .videos-prev, #videos .videos-next { padding: 0; justify-content: center; font-size: 17px; }
+#videos .videos-play { min-width: 112px; justify-content: flex-start; gap: 10px; }
+#videos .videos-play .pp { width: 12px; height: 12px; flex: none; display: inline-block; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
+#videos .videos-play[data-state="paused"] .pp { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+#videos .videos-prev[aria-disabled="true"] { opacity: .35; cursor: default; }
+#videos .videos-prev[aria-disabled="true"]:hover { border-color: var(--rule-2); }
+#videos .videos-pos { display: grid; justify-items: center; gap: 6px; color: var(--ink-2); }
+#videos .videos-ticks { display: none; gap: 3px; width: 100%; }
+#videos .videos-ticks i { flex: 1; height: 4px; background: var(--rule-2); transition: background-color .4s var(--ease); }
+#videos .videos-ticks i.on { background: var(--ink-2); }
+#videos .videos-ticks i.on.him { background: var(--acc); }
+#videos .videos-ticks i.cur { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+#videos .videos-now { display: none; }
+
+/* who does a step */
+#videos .videos-who { display: inline-flex; align-items: center; min-height: 20px; padding: 0 7px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule-2); color: var(--ink-3); white-space: nowrap; }
+#videos .videos-who[data-who="him"] { border-color: var(--acc); color: var(--acc); }
+
+/* ---------- 3 · the run sheet ---------- */
+#videos .videos-side-k { padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+#videos .videos-steps li { border-bottom: 1px solid var(--rule); }
+#videos .videos-steps button {
+  position: relative; width: 100%; min-height: 50px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 9px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--ink-3);
+  transition: color .4s var(--ease), padding-left .5s var(--ease);
+}
+#videos .vs-n { font-size: 11px; color: var(--ink-3); align-self: start; padding-top: 3px; }
+#videos .vs-t { font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--ink-2); transition: color .4s var(--ease); }
+#videos .vs-s { display: grid; grid-template-rows: 0fr; overflow: hidden; font-weight: 400; font-size: 14px; color: var(--ink-2); transition: grid-template-rows .5s var(--ease), margin .5s var(--ease); }
+#videos .videos-steps button:hover .vs-t { color: var(--ink); }
+#videos .videos-steps button.done .vs-n { color: var(--ink-2); }
+#videos .videos-steps button[aria-current="step"] { padding-left: 14px; }
+#videos .videos-steps button[aria-current="step"]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--acc); }
+#videos .videos-steps button[aria-current="step"] .vs-n { color: var(--acc); }
+#videos .videos-steps button[aria-current="step"] .vs-t { color: var(--ink); }
+#videos .videos-steps button[aria-current="step"] .vs-s { grid-template-rows: 1fr; margin-top: 3px; }
+#videos .videos-steps button .videos-who { justify-self: end; }
+html:not(.js) #videos .vs-s { display: block; }
+#videos .videos-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 30px; font-size: 11px; color: var(--ink-3); }
+#videos .videos-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+#videos .videos-topics .label { margin-bottom: 10px; }
+#videos .videos-chips .chip { font-size: 14px; }
+#videos .videos-chips .chip .mono { font-size: 10px; }
+
+/* ---------- ≤1180: count on top as a row, frame + run sheet below ---------- */
+@media (max-width: 1180px) {
+  #videos .videos-grid { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
+  #videos .videos-count { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px var(--gap); align-items: start; }
+  #videos .videos-n { grid-row: 1 / 3; margin: 0; flex-direction: column; gap: 4px; }
+  #videos .videos-facts { margin: 0; grid-row: 1 / 3; }
+  #videos .videos-links-k { grid-column: 3; }
+  #videos .videos-links { grid-column: 3; margin: 0; }
+  #videos .videos-drawn { grid-column: 2 / -1; margin-top: 18px; }
+}
+
+/* ---------- phone: its own layout. Count, then the frame with a step strip and the current step, then topics ---------- */
+@media (max-width: 720px) {
+  #videos .videos-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  #videos .videos-count { display: block; }
+  #videos .videos-n { flex-direction: row; margin-bottom: 18px; }
+  #videos .videos-n .big-num { font-size: 84px; }
+  #videos .videos-facts { margin-bottom: 24px; }
+  #videos .videos-links { max-width: none; margin-bottom: 24px; }
+  #videos .videos-drawn { margin-top: 0; }
+  #videos .videos-stage { justify-items: center; gap: 12px; }
+  #videos .videos-frame { width: min(100%, 330px); grid-template-rows: auto auto minmax(0, 1fr) 86px auto; --pad-f: 11px; }
+  #videos .videos-ctrl, #videos .videos-now { width: 100%; }
+  #videos .videos-ctrl { grid-template-columns: auto minmax(0, 1fr) 48px 48px; gap: 10px; }
+  #videos .videos-prev, #videos .videos-next { min-height: 48px; }
+  #videos .videos-ctrl:has(.videos-play[hidden]) { grid-template-columns: minmax(0, 1fr) 48px 48px; }
+  #videos .videos-play { min-height: 48px; min-width: 104px; }
+  #videos .videos-pos { justify-items: stretch; }
+  #videos .videos-ticks { display: flex; }
+  .js #videos .videos-now { display: block; border-top: 1px solid var(--ink); padding-top: 12px; min-height: 118px; }
+  #videos .videos-now-top { display: flex; justify-content: space-between; align-items: center; color: var(--acc); margin-bottom: 6px; }
+  #videos .videos-now-t { font-weight: 800; font-stretch: 75%; font-size: 26px; line-height: 1; letter-spacing: -.02em; }
+  #videos .videos-now-s { margin-top: 6px; color: var(--ink-2); font-size: 15px; }
+  /* the full run sheet is the desktop view; on the phone the strip + current step replace it (it stays without JS) */
+  .js #videos .videos-side-k, .js #videos .videos-steps { display: none; }
+  #videos .videos-legend { margin-top: 0; }
+  /* topics: one swipeable rail instead of four wrapped rows */
+  #videos .videos-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+  #videos .videos-chips::-webkit-scrollbar { display: none; }
+  #videos .videos-chips .chip { scroll-snap-align: start; min-height: 44px; flex: none; }
+}
+
+/* reduced motion: nothing moves; the frame shows each step as a still */
+@media (prefers-reduced-motion: reduce) {
+  #videos .videos-frame *, #videos .videos-frame *::before, #videos .videos-frame *::after { animation: none !important; transition: none !important; }
+  #videos .videos-steps button, #videos .vs-s { transition: none; }
+}

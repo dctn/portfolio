@@ -1,0 +1,17 @@
+---
+layout: base.njk
+permalink: /plain/
+bodyClass: page-plain
+extraCss: [/assets/css/print.css]
+pageTitle: "H. Maheswara — plain view / CV"
+---
+{%- include "bar.njk" %}
+<main id="content" tabindex="-1" class="plain-page wrap">
+  <div class="plain-page-in">
+    {% set pvTag = "h1" %}{% include "plain-content.njk" %}
+    <div class="pv-acts no-print">
+      <button type="button" class="btn-solid btn-sm" onclick="window.print()">{{ site.plain.print }}</button>
+      <a class="btn-line btn-sm" href="{{ '/' | url }}">{{ site.plain.back }}</a>
+    </div>
+  </div>
+</main>

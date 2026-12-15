@@ -1,0 +1,29 @@
+---
+layout: base.njk
+permalink: /
+loader: true
+nav: true
+plainOverlay: true
+# Sections in page order. Each name = _includes/sections/<name>.njk + assets/js/sections/<name>.js + assets/css/sections/<name>.css
+sections: [loader, hero, query, card, fit, videos, request]
+---
+{%- include "sections/loader.njk" %}
+{%- include "bar.njk" %}
+<main id="content" tabindex="-1" data-sections="{{ sections | join(' ') }}">
+{%- for s in sections %}{% if s != 'loader' %}
+{% include "sections/" + s + ".njk" %}
+{%- endif %}{% endfor %}
+</main>
+{%- include "footer.njk" %}
+
+<div class="plain" id="plain" role="dialog" aria-modal="true" aria-labelledby="pv-h" hidden>
+  <div class="plain-scrim" data-close></div>
+  <div class="plain-panel" tabindex="-1">
+    <div class="plain-top mono">
+      <span>{{ site.plain.top }} <span class="dim">{{ site.plain.topDim }}</span></span>
+      <button type="button" class="btn-line btn-sm" data-close>{{ site.plain.close }} <span class="mono">{{ site.plain.closeKey }}</span></button>
+    </div>
+    {% include "plain-content.njk" %}
+    <div class="pv-acts"><a class="btn-line btn-sm" href="{{ '/plain/' | url }}">{{ site.plain.openPage }}</a></div>
+  </div>
+</div>

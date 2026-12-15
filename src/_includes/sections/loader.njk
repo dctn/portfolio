@@ -1,0 +1,29 @@
+{%- set L = hero.loader %}
+<div class="loader" id="loader" data-section="loader" role="status" aria-live="polite" aria-label="{{ L.aria }}">
+  <div class="ld-top">
+    <p class="mono ld-id">{{ L.id }} <span class="dim">/</span> {{ L.idDim }}</p>
+    <button type="button" class="ld-skip" id="ld-skip">{{ L.skip }} <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="ld-mid">
+    <div class="ld-epoch">
+      <p class="mono ld-lbl">{{ L.epoch }}</p>
+      <p class="ld-num" id="ld-num" aria-hidden="true">0000</p>
+      <p class="mono ld-of"><span class="dim">{{ L.of }}</span> {{ L.target }}</p>
+    </div>
+    <figure class="ld-mini" aria-hidden="true">
+      <canvas id="ld-field" width="160" height="160"></canvas>
+      <figcaption class="mono">{{ L.caption }}</figcaption>
+    </figure>
+  </div>
+  <div class="ld-chart" aria-hidden="true">
+    <canvas id="ld-loss"></canvas>
+    <span class="mono ld-y1">1.0</span><span class="mono ld-y0">0.0</span>
+    <span class="mono ld-ylab">{{ L.loss }}</span>
+    <div class="mono ld-ticks"></div>
+    <span class="mono ld-xlab">{{ L.epochAxis }}</span>
+  </div>
+  <div class="ld-bot mono">
+    <p id="ld-log">{{ L.log.init }}</p>
+    <p class="ld-loss"><span class="dim">{{ L.loss }}</span> <b id="ld-lossv">0.693</b></p>
+  </div>
+</div>

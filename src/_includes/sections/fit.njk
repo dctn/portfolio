@@ -1,0 +1,114 @@
+{#- 04 Fit — owner: fit+request worker. Hiring first: dial in the role → evidence built only from measured numbers. Second: a project for a business. #}
+{%- set H = fit.hire %}{% set P = fit.project %}
+{%- set role0 = H.roles[0] %}{% set kind0 = H.kinds[0] %}
+<section class="sec fit" id="fit" data-section="fit" aria-labelledby="fit-h">
+  {% set d = { num: fit.num, label: fit.label, labelDim: fit.labelDim, h: fit.h, sub: fit.sub, hid: 'fit-h' } %}{% include "sec-head.njk" %}
+  <div class="sec-body wrap">
+    <div class="fit-mode rv">
+      <span class="label" id="fit-mode-k">{{ fit.modeK }}</span>
+      <div class="seg fit-seg" role="radiogroup" aria-label="{{ fit.modeAria }}" id="fit-mode">
+        {%- for m in fit.modes %}<button type="button" role="radio" data-v="{{ m.v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ m.label }}</button>{% endfor %}
+      </div>
+    </div>
+
+    <div class="fit-grid">
+      {#- ---------- inputs: hiring ---------- #}
+      <div class="panel fit-cfg rv" id="fit-cfg-hire" data-for="hire">
+        <div class="panel-top"><span>{{ H.configTop }}</span><span class="st">{{ H.configSt }}</span></div>
+        <div class="panel-body">
+          <div class="fit-dials">
+            <div class="fit-dial">
+              <p class="label fit-k">{{ H.roleK }} <b class="fit-dv" id="fit-role-v">{{ role0.label }}</b></p>
+              <div class="fit-dial-host" id="fit-role">
+                <ul class="fit-fallback mono">{% for r in H.roles %}<li>{{ r.label }}</li>{% endfor %}</ul>
+              </div>
+            </div>
+            <div class="fit-dial">
+              <p class="label fit-k">{{ H.kindK }} <b class="fit-dv" id="fit-kind-v">{{ kind0.label }}</b></p>
+              <div class="fit-dial-host" id="fit-kind">
+                <ul class="fit-fallback mono">{% for k in H.kinds %}<li>{{ k.label }}</li>{% endfor %}</ul>
+              </div>
+            </div>
+          </div>
+          <p class="label fit-hint">{{ H.dialHint }}</p>
+          <p class="label fit-k fit-k-checks">{{ H.checksK }}</p>
+          <div class="toggles fit-checks" id="fit-checks">
+            {%- for c in H.checks %}
+            <button type="button" class="toggle" role="switch" aria-checked="true" data-g="{{ c.v }}"><span class="bit"></span><span class="t">{{ c.t }}</span><span class="s">{{ c.s }}</span></button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+
+      {#- ---------- inputs: a project (freelance) ---------- #}
+      <div class="panel fit-cfg" id="fit-cfg-project" data-for="project" hidden>
+        <div class="panel-top"><span>{{ P.configTop }}</span><span class="st">{{ P.configSt }}</span></div>
+        <div class="panel-body">
+          <p class="fit-intro">{{ P.intro }}</p>
+          <p class="label fit-k" id="fit-type-k">{{ P.typeK }}</p>
+          <div class="chips fit-types" role="radiogroup" aria-labelledby="fit-type-k" id="fit-types">
+            {%- for t in P.types %}<button type="button" class="chip" role="radio" data-v="{{ t.v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ t.label }}</button>{% endfor %}
+          </div>
+          <p class="label fit-k">{{ P.pagesK }} <b class="fit-dv" id="fit-pages-v">{{ P.types[0].def }}</b></p>
+          <div class="fit-pages" id="fit-pages"></div>
+          <p class="label fit-k fit-k-checks">{{ P.featsK }}</p>
+          <div class="toggles fit-feats" id="fit-feats">
+            {%- for f in P.feats %}
+            <button type="button" class="toggle" role="switch" aria-checked="{{ 'true' if f.on else 'false' }}" data-f="{{ f.v }}"><span class="bit"></span><span class="t">{{ f.t }}</span><span class="s">{{ f.s }}</span></button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+
+      {#- ---------- readout ---------- #}
+      <div class="panel fit-read rv" id="fit-read">
+        <p class="sr-only" id="fit-live" aria-live="polite"></p>
+
+        <div class="fit-out" id="fit-out-hire" data-for="hire">
+          <div class="panel-top"><span>{{ H.readTop }}</span><span class="st">{{ H.readSt }}</span></div>
+          <div class="panel-body">
+            <p class="label">{{ H.readFor }}</p>
+            <p class="h3 fit-title" id="fit-title">{{ H.titleFmt | fill({ role: role0.label, kind: kind0.word }) }}</p>
+            {%- set evs = [] %}{% for e in H.evidence %}{% if role0.v in e.roles %}{% set _ = evs.push(e) %}{% endif %}{% endfor %}
+            <div class="fit-count">
+              <span class="big-num" id="fit-n">{{ evs.length | pad2 }}</span>
+              <span class="fit-count-t"><b>{{ H.countK }}</b><span class="dim">{{ H.countNote }}</span></span>
+            </div>
+            <ol class="fit-ev" id="fit-ev">
+              {%- for e in evs %}
+              <li><a href="{{ e.href }}"><span class="fit-ev-n">{{ e.n }}</span><span class="fit-ev-u mono">{{ e.u }}</span><span class="fit-ev-t">{{ e.t }}</span><span class="fit-ev-s">{{ e.s }}</span></a></li>
+              {%- endfor %}
+            </ol>
+            <p class="mono fit-more" id="fit-more" hidden></p>
+            <div class="fit-next">
+              <p class="label">{{ H.nextK }}</p>
+              <p class="fit-next-t">{{ H.next }}</p>
+              <div class="fit-acts">
+                <a class="btn-line" href="{{ site.resume.url | url }}" target="_blank" rel="noopener" aria-label="{{ site.resume.aria }}">{{ site.resume.label }} <span aria-hidden="true">↗</span></a>
+                <button type="button" class="btn-solid fit-attach" data-attach hidden>{{ H.attach }} <span class="mono">{{ H.attachMono }}</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fit-out" id="fit-out-project" data-for="project" hidden>
+          <div class="panel-top"><span>{{ P.readTop }}</span><span class="st">{{ P.readSt }}</span></div>
+          <div class="panel-body">
+            <p class="label">{{ H.readFor }}</p>
+            <p class="h3 fit-title" id="fit-ptitle">{{ P.types[0].name }}</p>
+            <dl class="fit-rows">
+              <div><dt class="mono">{{ P.pagesOut }}</dt><dd><b class="fit-rn" id="fit-pn">{{ P.types[0].def | pad2 }}</b><span id="fit-pl"></span></dd></div>
+              <div><dt class="mono">{{ P.featsOut }}</dt><dd><b class="fit-rn" id="fit-fn">00</b><span id="fit-fl"></span></dd></div>
+              <div><dt class="mono">{{ P.stepsOut }}</dt><dd><b class="fit-rn" id="fit-sn">00</b><ol class="fit-steps mono" id="fit-steps"></ol></dd></div>
+              <div><dt class="mono">{{ P.priceK }}</dt><dd>{{ site.price.short }}</dd></div>
+              <div><dt class="mono">{{ P.proofK }}</dt><dd class="fit-proof">{{ P.proof }}</dd></div>
+            </dl>
+            <div class="fit-acts">
+              <button type="button" class="btn-solid fit-attach" data-attach hidden>{{ P.attach }} <span class="mono">{{ P.attachMono }}</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

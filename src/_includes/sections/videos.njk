@@ -1,0 +1,149 @@
+{#- OWNER: videos worker (see CONTRACT.md). Root element must keep: class="sec", id="videos", data-section="videos", aria-labelledby.
+    05 Videos: a drawn 9:16 frame of how one reel gets made. It plays through the real steps by itself and loops over real topics.
+    Rendered in its final state ("posted") so it reads with JS off; videos.js plays it (pausable; holds offscreen and on step hover/focus). #}
+{%- set V = videos %}{% set F = V.frame %}{% set T0 = V.topics[0] %}{% set nS = V.steps | length %}{% set nT = V.topics | length %}
+{%- set last = V.steps[nS - 1] %}
+<section class="sec" id="videos" data-section="videos" aria-labelledby="videos-h">
+  {% set d = { num: V.num, label: V.label, labelDim: V.labelDim, h: V.h, sub: V.sub, hid: 'videos-h' } %}{% include "sec-head.njk" %}
+  <div class="sec-body wrap">
+    <div class="videos-grid">
+
+      {#- the count: 100+, what they are, where to watch #}
+      <div class="videos-count rv">
+        <p class="videos-n"><span class="big-num">{{ V.count.n }}</span> <span class="serif">{{ V.count.unit }}</span></p>
+        <ul class="videos-facts mono">
+          {%- for f in V.count.facts %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+        <p class="label videos-links-k">{{ V.linksLabel }}</p>
+        <div class="videos-links">
+          {%- for k in V.links %}{% set L = site.links[k] %}
+          <a class="btn-line btn-wide" href="{{ L.url }}" target="_blank" rel="noopener">{{ L.label }} <span class="mono">{{ L.handle }} ↗</span></a>
+          {%- endfor %}
+        </div>
+        <p class="note videos-drawn"><span class="mono">{{ V.drawnK }}</span>{{ V.drawn }}</p>
+      </div>
+
+      {#- the drawn 9:16 frame #}
+      <div class="videos-stage rv">
+        <button type="button" class="videos-frame{% for s in V.steps %} s-{{ s.k }}{% endfor %}" id="videos-frame" data-stage="{{ last.k }}"
+          aria-label="{{ F.aria | fill({ i: nS | pad2, n: nS | pad2, stage: last.stage, action: F.actPlay }) }}">
+          <span class="vf-prog" aria-hidden="true"><i></i></span>
+          <span class="vf-top mono" aria-hidden="true">
+            <span class="vf-rec"><i></i>{{ F.rec }} <span class="vf-tc">00:00</span></span>
+            <span class="vf-step">{{ nS | pad2 }} · {{ last.stage }}</span>
+            <span class="vf-tag">{{ F.tag }}</span>
+          </span>
+          <span class="vf-topic mono" aria-hidden="true"><span class="vf-topic-i">{{ F.topic | fill({ i: 1 | pad2, n: nT | pad2 }) }}</span> · <b class="vf-topic-t">{{ T0.t }}</b></span>
+
+          <span class="vf-screen" aria-hidden="true">
+            <span class="vf-corners"><i></i><i></i><i></i><i></i></span>
+            <svg class="vf-head" viewBox="0 0 200 220" fill="none" focusable="false">
+              <path class="vf-hair" d="M63 84c-3-32 15-52 38-52s39 18 36 50c-7-14-20-22-37-22s-30 9-37 24z" />
+              <ellipse cx="100" cy="88" rx="36" ry="43" />
+              <path class="vf-brow" d="M80 74h12M108 74h12" />
+              <path class="vf-eyes" d="M86 86h0M114 86h0" />
+              <path d="M100 92v10h-5" />
+              <path class="vf-mouth" d="M90 112q10 5 20 0" />
+              <path d="M86 128v14M114 128v14" />
+              <path d="M26 220c5-48 34-72 74-72s69 24 74 72" />
+              <path d="M86 150l14 16 14-16" />
+              <path class="vf-lav" d="M118 168v8" />
+              <circle class="vf-lav" cx="118" cy="179" r="3.2" />
+            </svg>
+
+            <span class="vf-idea">
+              <span class="vf-k mono">{{ F.ideaFile }}</span>
+              <span class="vf-idea-t serif">{{ T0.t }}</span>
+              <span class="vf-pts mono">{% for b in F.bullets %}<span><b>{{ b }}</b><i></i></span>{% endfor %}</span>
+            </span>
+
+            <span class="vf-panel vf-trans mono">
+              <span class="vf-k">{{ F.transK }}</span>
+              {%- for t in ['00:01', '00:04', '00:07', '00:11', '00:14', '00:18'] %}
+              <span class="vf-line"><b>{{ t }}</b><i></i></span>
+              {%- endfor %}
+              <span class="vf-k2">{{ F.transNote }}</span>
+            </span>
+
+            <span class="vf-panel vf-cuts mono">
+              <span class="vf-k">{{ F.cutsK }}</span>
+              {%- for c in F.cuts %}
+              <span class="vf-cut{% if not c.ok %} is-drop{% endif %}"><b>{{ c.c }}</b><span>{{ c.t }}</span><em>{{ F.keep if c.ok else F.drop }}</em></span>
+              {%- endfor %}
+            </span>
+
+            <span class="vf-broll"><span class="mono">{{ F.broll }}</span><i></i><i></i><i></i></span>
+            <span class="vf-mg"><b>{{ F.mg }}</b><span class="mono">{{ F.mgSub }}</span></span>
+
+            <span class="vf-card mono">{% for l in last.card or [] %}<span>{{ l }}</span>{% endfor %}</span>
+            <span class="vf-bar"><i></i></span>
+
+            <span class="vf-sub">
+              <span class="vf-sub-k mono">{{ F.subK }}</span>
+              <span class="vf-words">{% for w in T0.sub.split(' ') %}<span class="w">{{ w }}</span> {% endfor %}</span>
+            </span>
+            <span class="vf-stamp mono">{{ last.stamp }}</span>
+          </span>
+
+          <span class="vf-slot" aria-hidden="true">
+            <span class="vf-empty mono">{{ F.empty }}</span>
+            <span class="vf-mic">
+              <span class="vf-k mono">{{ F.mic }} <span>· {{ F.micNote }}</span></span>
+              <span class="vf-bars">{% for i in range(0, 18) %}<i style="--d:{{ 300 + (i * 137) % 260 }}ms;--o:-{{ (i * 211) % 700 }}ms"></i>{% endfor %}</span>
+            </span>
+            <span class="vf-tl">
+              {%- for k in ['cam', 'cut', 'subs', 'voice', 'music'] %}
+              <span class="vf-lane"><i class="vf-lk mono">{{ F.lanes[k] }}</i><span class="vf-ln" data-lane="{{ k }}"></span></span>
+              {%- endfor %}
+              <span class="vf-ph"></span>
+            </span>
+          </span>
+
+          <span class="vf-foot mono" aria-hidden="true"><span>{{ F.foot }}</span><span class="vf-hint">{{ F.hintPlay }}</span></span>
+        </button>
+
+        <div class="videos-ctrl" role="group" aria-label="{{ V.ctrl.aria }}">
+          <button type="button" class="btn-solid videos-play" data-state="playing" aria-label="{{ V.ctrl.pauseAria }}"><span class="pp" aria-hidden="true"></span><span class="videos-play-t">{{ V.ctrl.pause }}</span></button>
+          <span class="videos-pos mono" aria-hidden="true">
+            <span class="videos-pos-t">{{ V.ctrl.pos | fill({ i: nS | pad2, n: nS | pad2 }) }}</span>
+            <span class="videos-ticks">{% for s in V.steps %}<i class="{{ 'him' if s.who == 'him' else 'pl' }} on"></i>{% endfor %}</span>
+          </span>
+          <button type="button" class="btn-line videos-prev" aria-label="{{ V.ctrl.prevAria }}"><span aria-hidden="true">←</span></button>
+          <button type="button" class="btn-line videos-next" aria-label="{{ V.ctrl.nextAria }}"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="videos-now" aria-hidden="true">
+          <p class="videos-now-top mono"><span class="videos-now-n">{{ nS | pad2 }}</span><span class="videos-who" data-who="{{ last.who }}">{{ V.legend[last.who] }}</span></p>
+          <p class="videos-now-t">{{ last.t }}</p>
+          <p class="videos-now-s">{{ last.s }}</p>
+        </div>
+      </div>
+
+      {#- the run sheet: every real step, who does it, and the real topics #}
+      <div class="videos-side rv">
+        <p class="label videos-side-k">{{ V.sideK }}</p>
+        <ol class="videos-steps">
+          {%- for s in V.steps %}
+          <li><button type="button" data-i="{{ loop.index0 }}"{% if loop.last %} aria-current="step"{% endif %}>
+            <span class="mono vs-n">{{ loop.index | pad2 }}</span>
+            <span class="vs-t">{{ s.t }}<span class="vs-s">{{ s.s }}</span></span>
+            <span class="videos-who mono" data-who="{{ s.who }}">{{ V.legend[s.who] }}</span>
+          </button></li>
+          {%- endfor %}
+        </ol>
+        <p class="videos-legend mono">
+          <span><span class="videos-who" data-who="him">{{ V.legend.him }}</span> {{ V.legend.himNote }}</span>
+          <span><span class="videos-who" data-who="pipeline">{{ V.legend.pipeline }}</span> {{ V.legend.pipelineNote }}</span>
+        </p>
+        <div class="videos-topics">
+          <p class="label">{{ V.topicsK }}</p>
+          <div class="chips videos-chips" role="group" aria-label="{{ V.topicsAria }}">
+            {%- for t in V.topics %}
+            <button type="button" class="chip" data-t="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="mono">{{ loop.index | pad2 }}</span>{{ t.t }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only" id="videos-live" aria-live="polite"></p>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+{#- Shared numbered section head. Usage:  {% set d = fit %}{% include "sec-head.njk" %}
+    reads d.num, d.label, d.labelDim (optional), d.h (HTML allowed), d.sub (optional) #}
+<header class="sec-head wrap">
+  <p class="kicker rv"><span class="num">{{ d.num }}</span> {{ d.label }}{% if d.labelDim %} <span class="dim">{{ d.labelDim }}</span>{% endif %}</p>
+  <h2 class="h2 rv" id="{{ d.hid or (d.label | slugify) + '-h' }}">{{ d.h | safe }}</h2>
+  {%- if d.sub %}<p class="sec-sub rv">{{ d.sub | safe }}</p>{% endif %}
+</header>

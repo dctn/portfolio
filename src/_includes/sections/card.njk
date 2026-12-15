@@ -1,0 +1,47 @@
+{#- 03 Model card — owner: lead. A model card for a person: Card view and the same document as JSON. #}
+<section class="sec card" id="card" data-section="card" aria-labelledby="card-h">
+  {% set d = { num: card.num, label: card.label, labelDim: card.labelDim, h: card.h, hid: 'card-h' } %}{% include "sec-head.njk" %}
+  <div class="wrap card-grid sec-body">
+    <figure class="portrait rv">
+      <img src="{{ ('/assets/img/' + card.portrait.src) | url }}" alt="{{ card.portrait.alt }}" loading="lazy" decoding="async" width="{{ card.portrait.w }}" height="{{ card.portrait.h }}">
+      <figcaption class="mono"><span>{{ card.portrait.fig }}</span><span>{{ card.portrait.cap }}</span></figcaption>
+    </figure>
+    <div class="mc rv">
+      <div class="mc-bar">
+        <p class="mono mc-file">{{ card.file }}</p>
+        <div class="seg mono mc-view" role="radiogroup" aria-label="{{ card.viewAria }}" hidden>
+          {%- for v in card.views %}<button type="button" role="radio" data-v="{{ v.v }}" aria-checked="{{ 'true' if loop.first else 'false' }}" aria-controls="mc-{{ v.v }}">{{ v.label }}</button>{% endfor %}
+        </div>
+      </div>
+      <dl class="mc-card" id="mc-card">
+        {%- for r in card.rows %}
+        <div><dt class="mono">{{ r.k }}</dt><dd>
+          {%- if r.list == 'experience' %}
+          <ul class="exp">
+            {%- for e in card.experience %}
+            <li><b>{{ e.org }}</b> <span class="exp-role">{{ e.role }}</span> <span class="mono exp-when">{{ e.when }}</span>
+              <ul class="exp-items">{% for it in e.items %}<li>{{ it.t }}{% if it.url %} · <a class="link" href="{{ it.url }}" target="_blank" rel="noopener">{{ it.link }}</a>{% endif %}</li>{% endfor %}</ul>
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- elif r.list == 'roles' %}
+          <ul class="exp-items">{% for x in card.roles %}<li>{{ x.t }}</li>{% endfor %}</ul>
+          {%- elif r.list == 'projects' %}
+          <ul class="mc-proj">{% for w in card.plainWork %}<li><b>{{ w.t }}</b> <span>{{ w.v }}</span></li>{% endfor %}</ul>
+          {%- elif r.list == 'skills' %}
+          <dl class="skills">{% for s in card.skills %}<div><dt class="mono">{{ s.k }}</dt><dd>{{ s.v }}</dd></div>{% endfor %}</dl>
+          {%- else %}{{ r.v }}{% endif %}
+        </dd></div>
+        {%- endfor %}
+      </dl>
+      <pre class="mc-json mono" id="mc-json" tabindex="0" hidden>{{ card | modelCard(site) }}</pre>
+      <div class="mc-links">
+        <a class="btn-solid" href="{{ site.resume.url | url }}" target="_blank" rel="noopener" aria-label="{{ site.resume.aria }}">{{ site.resume.label }} <span aria-hidden="true">↗</span></a>
+        {%- for k in site.recruiterLinks %}{% set l = site.links[k] %}
+        <a class="btn-line" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span class="mono">{{ l.handle }}</span> <span aria-hidden="true">↗</span></a>
+        {%- endfor %}
+        <a class="btn-line" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,119 @@
+{
+  "num": "04",
+  "label": "Fit",
+  "labelDim": "· hiring first",
+  "h": "Tune it to <em class=\"serif\">your</em> role.",
+  "sub": "Hiring? Set the role and what you want to check. The readout pulls only measured numbers from this page, nothing else. Running a business instead? Switch to a project.",
+
+  "modeAria": "What are you here for",
+  "modeK": "mode =",
+  "modes": [
+    { "v": "hire", "label": "Hiring" },
+    { "v": "project", "label": "A project for a business" }
+  ],
+
+  "status": {
+    "hire": "04 fit · hiring · {title} · {n} evidence lines",
+    "project": "04 fit · freelance · {title} · {pages} pages"
+  },
+
+  "hire": {
+    "configTop": "config · hiring",
+    "configSt": "set",
+    "dialHint": "drag, tap a label or use the arrow keys",
+    "roleK": "role =",
+    "roleAria": "Role",
+    "roles": [
+      { "v": "aiml", "label": "AI/ML" },
+      { "v": "fullstack", "label": "Full-stack" },
+      { "v": "backend", "label": "Backend" },
+      { "v": "data", "label": "Data" }
+    ],
+    "kindK": "type =",
+    "kindAria": "Kind of position",
+    "kinds": [
+      { "v": "internship", "label": "Internship", "word": "internship" },
+      { "v": "job", "label": "Job", "word": "job" }
+    ],
+    "titleFmt": "{role} {kind}",
+    "checksK": "check =",
+    "checks": [
+      { "v": "product", "t": "Shipped products", "s": "real users, real payments" },
+      { "v": "ml", "t": "ML metrics", "s": "test-set numbers" },
+      { "v": "web", "t": "Production web", "s": "live sites, audited" },
+      { "v": "research", "t": "Research & explaining", "s": "a paper, 100+ videos" }
+    ],
+    "readTop": "fit.eval()",
+    "readSt": "measured",
+    "readFor": "for",
+    "countK": "evidence lines",
+    "countNote": "all measured, all on this page",
+    "hiddenFmt": "{n} more hidden by your checks",
+    "empty": "Nothing matches. Switch a check back on.",
+    "evidence": [
+      { "id": "phishing", "g": "ml", "roles": ["aiml", "data"], "n": "0.973", "u": "F1", "t": "Phishing-URL detection", "s": "test set · precision 0.975 · recall 0.971", "href": "#query" },
+      { "id": "sales", "g": "ml", "roles": ["aiml", "data"], "n": "0.92", "u": "R²", "t": "Sales forecasting", "s": "MAE ≈ 15 · drift-checked, tracked in MLflow", "href": "#query" },
+      { "id": "emotion", "g": "ml", "roles": ["aiml"], "n": "67%", "u": "test acc.", "t": "Emotion detection (CNN)", "s": "six versions to get there", "href": "#query" },
+      { "id": "churn", "g": "ml", "roles": ["aiml", "data"], "n": "83%", "u": "val. acc.", "t": "Customer churn ANN", "s": "shipped as a Streamlit app", "href": "#query" },
+      { "id": "mockzen", "g": "product", "roles": ["aiml", "fullstack", "backend"], "n": "40+", "u": "paying", "t": "MockZen, AI mock interviews", "s": "Django · LangChain · Groq · Razorpay", "href": "#query" },
+      { "id": "campusfest", "g": "product", "roles": ["fullstack", "backend"], "n": "100+", "u": "users", "t": "CampusFest, at its first live event", "s": "registrations, payments, QR check-in", "href": "#query" },
+      { "id": "ecom", "g": "web", "roles": ["fullstack", "backend"], "n": "15+", "u": "live sites", "t": "Critic Tech, live e-commerce sites", "s": "Django · custom pricing engines", "href": "#query" },
+      { "id": "auraweb", "g": "web", "roles": ["fullstack"], "n": "87→100", "u": "a11y", "t": "Product website, Lighthouse", "s": "SEO 92 → 100 · IBT Aura internship", "href": "#query" },
+      { "id": "paper", "g": "research", "roles": ["aiml", "data"], "n": "Best", "u": "paper", "t": "AI-SDSC'25, Dec 2025", "s": "early detection of student mental-health risks", "href": "#card" },
+      { "id": "channel", "g": "research", "roles": ["aiml", "fullstack", "backend", "data"], "n": "100+", "u": "videos", "t": "Explains tech in his own voice", "s": "Tamil / Tanglish, under a minute each", "href": "#videos" }
+    ],
+    "nextK": "next",
+    "next": "Resume, then a call. Or attach this readout to a request and he gets it as you see it.",
+    "attach": "Attach to my request",
+    "attachMono": "↓ 06",
+    "linesFmt": "{n} evidence lines: {list}"
+  },
+
+  "project": {
+    "intro": "Also takes freelance projects: websites, online stores, bookings and WhatsApp automation for local businesses.",
+    "configTop": "config · a project",
+    "configSt": "set",
+    "typeK": "business =",
+    "typeAria": "Kind of business",
+    "types": [
+      { "v": "hotel", "label": "Hotel", "name": "Hotel or resort website", "def": 6, "pages": ["Home", "Rooms", "Gallery", "Booking", "Location", "Contact", "About", "Dining", "Offers", "FAQ"] },
+      { "v": "travel", "label": "Travel", "name": "Travel agency website", "def": 6, "pages": ["Home", "Packages", "Destinations", "Enquiry", "About", "Contact", "Gallery", "Itineraries", "FAQ", "Offers"] },
+      { "v": "shop", "label": "Shop", "name": "Online store", "def": 6, "pages": ["Home", "Catalogue", "Product page", "Cart & checkout", "About", "Contact", "Order tracking", "Offers", "FAQ", "Policies"] },
+      { "v": "clinic", "label": "Clinic", "name": "Clinic website", "def": 5, "pages": ["Home", "Doctors", "Treatments", "Appointments", "Contact", "About", "FAQ", "Location", "Patient forms", "Gallery"] },
+      { "v": "other", "label": "Other", "name": "Business website", "def": 5, "pages": ["Home", "Services", "About", "Contact", "Enquiry", "Gallery", "FAQ", "Pricing", "Team", "Location"] }
+    ],
+    "pagesK": "pages =",
+    "pagesAria": "Number of pages",
+    "pagesMax": 10,
+    "featsK": "features =",
+    "feats": [
+      { "v": "book", "t": "Bookings & enquiries", "s": "every enquiry in one list", "on": true },
+      { "v": "wa", "t": "WhatsApp automation", "s": "replies, orders, follow-ups", "on": true },
+      { "v": "pay", "t": "Online payments", "s": "Razorpay checkout", "on": false },
+      { "v": "price", "t": "Custom pricing", "s": "per unit · per inch · add-ons", "on": false },
+      { "v": "ai", "t": "AI on your documents", "s": "a chatbot that answers from them", "on": false }
+    ],
+    "readTop": "scope.eval()",
+    "readSt": "draft",
+    "pagesOut": "pages",
+    "featsOut": "features",
+    "featsNone": "none yet, just the site",
+    "stepsOut": "build order",
+    "steps": {
+      "start": ["Brief: what you sell, and to whom", "Structure: {pages} pages mapped", "Design, phone first", "Build"],
+      "price": "Pricing rules: per unit, per inch, add-ons",
+      "pay": "Razorpay payments, tested with real money",
+      "book": "Booking flow: every enquiry lands in one place",
+      "wa": "WhatsApp: replies, orders, follow-ups",
+      "ai": "Chatbot on your documents, checked before launch",
+      "end": ["Test on real phones", "Launch", "Measure: did it work?"]
+    },
+    "priceK": "price",
+    "proofK": "live work",
+    "proof": "Advent Tours, Vamsi's Woodside and 15+ stores at Critic Tech.",
+    "attach": "Attach to my request",
+    "attachMono": "↓ 06",
+    "pagesLine": "{n} pages: {list}",
+    "featsLine": "Features: {list}"
+  }
+}

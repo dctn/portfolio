@@ -1,0 +1,166 @@
+{
+  "name": "H. Maheswara",
+  "nameShort": "H.&nbsp;Maheswara",
+  "lang": "en",
+  "title": "H. Maheswara — AI & ML student who builds and ships real products",
+  "description": "H. Maheswara learns something, ships it for real people, and measures whether it worked. Final-year AI & ML student in Chennai, looking for AI/ML or full-stack roles. Also takes freelance projects.",
+  "siteUrl": "https://dctn.github.io/portfolio/",
+  "email": "h.maheswara30@gmail.com",
+  "themeKey": "hm-theme",
+  "themeDefault": "dark",
+  "skipLink": "Skip to content",
+  "links": {
+    "github": {
+      "label": "GitHub",
+      "handle": "dctn",
+      "url": "https://github.com/dctn",
+      "plain": "github.com/dctn"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "handle": "hmaheswara",
+      "url": "https://www.linkedin.com/in/hmaheswara",
+      "plain": "linkedin.com/in/hmaheswara"
+    },
+    "kaggle": {
+      "label": "Kaggle",
+      "handle": "strangerias",
+      "url": "https://www.kaggle.com/strangerias",
+      "plain": "kaggle.com/strangerias"
+    },
+    "youtube": {
+      "label": "YouTube",
+      "handle": "@stranger_talkies_tech",
+      "url": "https://youtube.com/@stranger_talkies_tech",
+      "plain": "youtube.com/@stranger_talkies_tech"
+    },
+    "instagram": {
+      "label": "Instagram",
+      "handle": "@stranger_talkies_",
+      "url": "https://www.instagram.com/stranger_talkies_/",
+      "plain": "instagram.com/stranger_talkies_"
+    }
+  },
+  "recruiterLinks": [
+    "github",
+    "linkedin",
+    "kaggle"
+  ],
+  "footerLinks": [
+    "github",
+    "linkedin",
+    "kaggle",
+    "youtube",
+    "instagram"
+  ],
+  "price": {
+    "line": "Price and timeline: quoted after a short chat about what you need.",
+    "short": "Quoted after a short chat about what you need."
+  },
+  "nav": [
+    {
+      "n": "01",
+      "id": "model",
+      "label": "Model"
+    },
+    {
+      "n": "02",
+      "id": "query",
+      "label": "Query the work"
+    },
+    {
+      "n": "03",
+      "id": "card",
+      "label": "Model card"
+    },
+    {
+      "n": "04",
+      "id": "fit",
+      "label": "Fit"
+    },
+    {
+      "n": "05",
+      "id": "videos",
+      "label": "Videos"
+    },
+    {
+      "n": "06",
+      "id": "request",
+      "label": "Request"
+    }
+  ],
+  "navAria": "Sections",
+  "homeAria": "H. Maheswara — back to top",
+  "theme": {
+    "aria": "Colour theme",
+    "options": [
+      {
+        "v": "auto",
+        "label": "Auto"
+      },
+      {
+        "v": "light",
+        "label": "Light"
+      },
+      {
+        "v": "dark",
+        "label": "Dark"
+      }
+    ],
+    "cycleAria": "Colour theme: {pref}. Change theme"
+  },
+  "plainButton": {
+    "label": "Plain view",
+    "mono": "eval()"
+  },
+  "status": {
+    "model": "01 model",
+    "modelWaiting": "01 model · waiting for data",
+    "modelTraining": "01 model · step {steps} · training",
+    "modelTrainingUser": "01 model · step {steps} · training on your {n} points too",
+    "modelDone": "01 model · converged · identity {id}",
+    "query": "02 query · q = “{q}” · {n} nearest",
+    "queryEmpty": "02 query · type a need",
+    "card": "03 model card · h.maheswara · final year · open to roles",
+    "videos": "05 videos · 100+ · a human in the loop"
+  },
+  "footer": {
+    "colophon": "Built by hand: Eleventy, plain JavaScript and canvas, no trackers, no frameworks. Set in Archivo, Instrument Serif and JetBrains Mono. Fig. 01 is a real model training in your browser: logistic regression on a cubic B-spline basis, Adam, no libraries. The loader trains a 2-8-1 network on sample data. Every number on this page comes from his own work.",
+    "plainLink": "Plain page / print as CV"
+  },
+  "plain": {
+    "top": "model.eval()",
+    "topDim": "· no animation, just the facts",
+    "close": "Close",
+    "closeKey": "esc",
+    "openPage": "Open as a page / print",
+    "back": "← The full site",
+    "print": "Print / save as PDF",
+    "lede": "Final-year AI & ML student in Chennai. Looking for an AI/ML or full-stack internship or job. Also takes freelance projects for local businesses.",
+    "h": {
+      "recruiters": "For recruiters",
+      "experience": "Experience",
+      "work": "Work & results",
+      "education": "Education, roles & award",
+      "skills": "Skills",
+      "freelance": "Also takes freelance projects",
+      "videos": "Videos"
+    },
+    "videos": "100+ short Tamil / Tanglish explainers on tech and AI, each under a minute, with English subtitles."
+  },
+  "notFound": {
+    "title": "404 — out of distribution · H. Maheswara",
+    "kicker": "error · 404",
+    "h": "Out of <em class=\"serif\">distribution.</em>",
+    "readout": "p(page exists | this url) = 0.00",
+    "body": "The model has never seen this address. Nothing was trained on it, so it won't guess.",
+    "home": "Back to the model",
+    "plain": "Plain view"
+  },
+  "resume": {
+    "label": "Resume (PDF)",
+    "url": "/assets/resume/H-Maheswara-resume.pdf",
+    "plain": "H-Maheswara-resume.pdf",
+    "aria": "Resume (PDF, opens in a new tab)"
+  }
+}

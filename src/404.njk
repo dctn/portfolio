@@ -1,0 +1,23 @@
+---
+layout: base.njk
+permalink: /404.html
+noindex: true
+bodyClass: page-404
+sections: [notfound]
+eleventyComputed:
+  pageTitle: "{{ site.notFound.title }}"
+---
+{%- include "bar.njk" %}
+<main id="content" tabindex="-1" class="nf wrap" data-sections="notfound">
+  <p class="kicker">{{ site.notFound.kicker }}</p>
+  <h1 class="h2 nf-h">{{ site.notFound.h | safe }}</h1>
+  <figure class="nf-fig" data-section="notfound" aria-hidden="true">
+    <canvas id="nf-canvas" width="640" height="240"></canvas>
+    <figcaption class="mono">{{ site.notFound.readout }}</figcaption>
+  </figure>
+  <p class="sec-sub">{{ site.notFound.body }}</p>
+  <div class="pv-acts">
+    <a class="btn-solid" href="{{ '/' | url }}">{{ site.notFound.home }}</a>
+    <a class="btn-line" href="{{ '/plain/' | url }}">{{ site.notFound.plain }}</a>
+  </div>
+</main>

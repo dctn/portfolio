@@ -1,0 +1,13 @@
+<footer class="foot" role="contentinfo">
+  <div class="wrap foot-grid">
+    <p class="foot-name" aria-hidden="true">{{ site.nameShort | safe }}</p>
+    <div class="foot-side">
+      <ul class="foot-links mono">
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        {%- for k in site.footerLinks %}<li><a href="{{ site.links[k].url }}" target="_blank" rel="noopener">{{ site.links[k].label }}</a></li>{% endfor %}
+      </ul>
+      <a class="btn-line btn-sm" href="{{ '/plain/' | url }}">{{ site.footer.plainLink }}</a>
+    </div>
+    <p class="colophon mono">{{ site.footer.colophon }}</p>
+  </div>
+</footer>

@@ -1,0 +1,54 @@
+{#- The plain record. Used by the Plain view overlay on the home page and by /plain/ (which prints as a one-page CV). #}
+<div class="pv">
+  {%- set pvTag = pvTag or "h2" %}
+  <{{ pvTag }} class="pv-h" id="pv-h">{{ site.name }}</{{ pvTag }}>
+  <p class="pv-lede">{{ site.plain.lede }}</p>
+
+  <h3>{{ site.plain.h.recruiters }}</h3>
+  <ul class="pv-list">
+    <li><b>{{ site.resume.label }}</b> · <a href="{{ site.resume.url | url }}" target="_blank" rel="noopener">{{ site.resume.plain }}</a></li>
+    <li><b>Email</b> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    {%- for k in site.recruiterLinks %}{% set l = site.links[k] %}
+    <li><b>{{ l.label }}</b> · <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.plain }}</a></li>
+    {%- endfor %}
+  </ul>
+
+  <h3>{{ site.plain.h.experience }}</h3>
+  <ul class="pv-list">
+    {%- for e in card.experience %}
+    <li><b>{{ e.org }}</b> · {{ e.role }} · <span class="mono">{{ e.when }}</span>
+      {%- for it in e.items %}<span class="sub">{{ it.t }}{% if it.url %} · <a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.link }}</a>{% endif %}</span>{% endfor %}
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <h3>{{ site.plain.h.work }}</h3>
+  <ul class="pv-list">
+    {%- for w in card.plainWork %}
+    <li><b>{{ w.t }}</b> · {{ w.v }}{% if w.links %}<span class="sub">{% for l in w.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.t }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+
+  <h3>{{ site.plain.h.education }}</h3>
+  <ul class="pv-list">
+    <li><b>{{ card.education.t }}</b><span class="sub">{{ card.education.org }} · <span class="mono">{{ card.education.when }}</span></span></li>
+    {%- for x in card.roles %}<li><b>{{ x.t }}</b></li>{% endfor %}
+    <li><b>{{ card.award.t }}</b><span class="sub">{{ card.award.sub }} · <a href="{{ card.award.url }}" target="_blank" rel="noopener">{{ card.award.link }}</a></span></li>
+  </ul>
+
+  <h3>{{ site.plain.h.skills }}</h3>
+  <ul class="pv-list">
+    {%- for s in card.skills %}<li><span class="mono dim">{{ s.k }}</span> · {{ s.v }}</li>{% endfor %}
+  </ul>
+
+  <h3>{{ site.plain.h.freelance }}</h3>
+  <ul class="pv-list">
+    {%- for f in card.freelance %}<li>{{ f }}</li>{% endfor %}
+    <li>{{ site.price.line }}</li>
+  </ul>
+
+  <h3>{{ site.plain.h.videos }}</h3>
+  <ul class="pv-list">
+    <li>{{ site.plain.videos }}<span class="sub"><a href="{{ site.links.youtube.url }}" target="_blank" rel="noopener">{{ site.links.youtube.plain }}</a> · <a href="{{ site.links.instagram.url }}" target="_blank" rel="noopener">{{ site.links.instagram.plain }}</a></span></li>
+  </ul>
+</div>

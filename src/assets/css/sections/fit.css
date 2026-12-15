@@ -1,0 +1,105 @@
+/* 04 Fit — owner: fit+request worker. Scoped under #fit. Tokens only. */
+
+#fit .fit-mode { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-bottom: 28px; }
+#fit .fit-seg > button { padding: 0 20px; font-size: 15px; }
+
+#fit .fit-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+#fit .fit-cfg { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--bar-h) + 24px); }
+#fit .fit-read { grid-column: 2; grid-row: 1; min-width: 0; }
+#fit .panel-top .st { white-space: nowrap; }
+
+/* inputs */
+#fit .fit-k { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+#fit .fit-dv { font-weight: 500; color: var(--ink); letter-spacing: .04em; }
+#fit .fit-k-checks { margin-top: 26px; margin-bottom: 10px; }
+#fit .fit-dials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#fit .fit-dial { min-width: 0; }
+#fit .fit-dial-host { margin: 0 auto; }
+#fit .dial { max-width: 250px; }
+#fit .dial .d-lbl { min-height: 44px; min-width: 44px; }
+#fit .fit-fallback { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; color: var(--ink-2); }
+#fit .fit-hint { margin-top: 2px; text-align: center; text-transform: none; letter-spacing: .02em; }
+#fit .fit-intro { color: var(--ink-2); font-size: 16px; max-width: 46ch; margin-bottom: 22px; }
+#fit .fit-types { margin-bottom: 24px; }
+#fit .fit-types .chip { min-height: 44px; }
+#fit .fit-pages { max-width: none; padding: 0 14px; }
+#fit .toggle .s { line-height: 1.35; }
+
+/* readout */
+#fit .fit-read .panel-body { padding: 22px 24px 24px; }
+#fit .fit-title { margin: 4px 0 22px; text-wrap: balance; }
+#fit .fit-count { display: flex; align-items: flex-end; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+#fit .fit-count .big-num { min-width: 1.15em; }
+#fit .fit-count-t { display: grid; gap: 2px; padding-bottom: 4px; font-size: 15px; line-height: 1.3; }
+#fit .fit-count-t b { font-weight: 650; }
+#fit .fit-count-t .dim { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; }
+
+#fit .fit-ev li { border-bottom: 1px solid var(--rule); }
+#fit .fit-ev a {
+  display: grid; grid-template-columns: 6.2em minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px;
+  min-height: 56px; padding: 12px 0; text-decoration: none; align-items: baseline;
+}
+#fit .fit-ev-n { grid-row: 1; grid-column: 1; font-weight: 800; font-stretch: 62%; font-size: 30px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .4s var(--ease); }
+#fit .fit-ev-u { grid-row: 2; grid-column: 1; color: var(--ink-3); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+#fit .fit-ev-t { grid-row: 1; grid-column: 2; font-weight: 600; font-size: 16.5px; line-height: 1.3; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .4s var(--ease); }
+#fit .fit-ev-s { grid-row: 2; grid-column: 2; color: var(--ink-3); font-size: 14px; line-height: 1.35; margin-top: 2px; }
+#fit .fit-ev a:hover .fit-ev-n, #fit .fit-ev a:focus-visible .fit-ev-n { color: var(--acc); }
+#fit .fit-ev a:hover .fit-ev-t, #fit .fit-ev a:focus-visible .fit-ev-t { text-decoration-color: var(--acc); }
+#fit .fit-empty { padding: 18px 0; color: var(--ink-3); font-family: var(--f-serif); font-style: italic; font-size: 20px; }
+#fit .fit-more { margin-top: 10px; color: var(--ink-3); }
+
+#fit .fit-next { margin-top: 26px; }
+#fit .fit-next-t { margin-top: 4px; color: var(--ink-2); font-size: 15.5px; max-width: 54ch; }
+#fit .fit-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+
+/* project readout */
+#fit .fit-rows > div { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+#fit .fit-rows > div:first-child { border-top: 1px solid var(--ink); }
+#fit .fit-rows dt { color: var(--ink-3); padding-top: 6px; }
+#fit .fit-rows dd { min-width: 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.45; }
+#fit .fit-rn { display: block; margin-bottom: 4px; font-weight: 800; font-stretch: 62%; font-size: 30px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+#fit .fit-steps { counter-reset: st; display: grid; gap: 4px; font-size: 12.5px; }
+#fit .fit-steps li { counter-increment: st; display: grid; grid-template-columns: 3ch 1fr; gap: 8px; }
+#fit .fit-steps li::before { content: counter(st, decimal-leading-zero); color: var(--acc); }
+#fit .fit-proof { color: var(--ink); }
+
+/* motion: explains a change, 400–800 ms, expo-out, transform/opacity only */
+@keyframes fit-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fit-bump { from { opacity: 0; transform: translateY(-28%); } }
+#fit .fit-in { animation: fit-in .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+#fit .fit-bump { animation: fit-bump .5s var(--ease); }
+#fit .fit-swap { animation: fit-in .5s var(--ease) both; }
+
+@media (max-width: 1080px) {
+  #fit .fit-grid { grid-template-columns: 1fr; }
+  #fit .fit-cfg, #fit .fit-read { grid-column: 1; grid-row: auto; }
+  #fit .fit-cfg { position: static; }
+}
+@media (max-width: 720px) {
+  #fit .fit-mode { display: grid; gap: 8px; }
+  #fit .fit-seg { display: flex; width: 100%; }
+  #fit .fit-seg > button { flex: 1 1 auto; padding: 0 10px; font-size: 14px; }
+  #fit .fit-seg > button:first-child { flex: 0 0 34%; }
+  #fit .panel-body { padding: 16px 14px; }
+  #fit .fit-read .panel-body { padding: 18px 16px 20px; }
+  #fit .fit-dials { grid-template-columns: 1fr; gap: 0; }
+  #fit .fit-dial { display: grid; grid-template-columns: minmax(0, 1fr) 196px; align-items: center; gap: 8px; padding: 6px 0; }
+  #fit .fit-dial + .fit-dial { border-top: 1px solid var(--rule); }
+  #fit .fit-dial .fit-k { display: grid; gap: 6px; margin: 0; }
+  #fit .fit-dial .fit-dv { font-family: var(--f-sans); font-weight: 800; font-stretch: 70%; font-size: 28px; line-height: 1; letter-spacing: -.02em; text-transform: none; }
+  #fit .dial { max-width: 196px; }
+  #fit .fit-hint { text-align: left; margin-top: 8px; }
+  #fit :is(.fit-checks, .fit-feats) { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #fit :is(.fit-checks, .fit-feats) .toggle { grid-template-columns: 1fr; grid-template-rows: auto auto; row-gap: 8px; padding: 12px; min-height: 0; align-content: start; }
+  #fit :is(.fit-checks, .fit-feats) .toggle .bit { grid-row: 1; width: 26px; height: 26px; align-self: start; }
+  #fit :is(.fit-checks, .fit-feats) .toggle .t { font-size: 15px; line-height: 1.2; }
+  #fit :is(.fit-checks, .fit-feats) .toggle .s { font-size: 12.5px; }
+  #fit .fit-ev a { grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 12px; }
+  #fit .fit-ev-n { font-size: 25px; }
+  #fit .fit-ev-t { font-size: 15.5px; }
+  #fit .fit-ev-s { font-size: 13.5px; }
+  #fit .fit-acts > * { width: 100%; }
+  #fit .fit-acts .btn-solid { justify-content: space-between; }
+  #fit .fit-rows > div { grid-template-columns: 1fr; gap: 4px; }
+  #fit .fit-rows dt { padding-top: 0; }
+}

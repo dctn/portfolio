@@ -1,0 +1,239 @@
+{
+  "num": "05",
+  "label": "Videos",
+  "labelDim": "· shared publicly",
+  "h": "100+ videos. <em class=\"serif\">A human in the loop.</em>",
+  "sub": "Short Tamil and Tanglish explainers on tech and AI. He is on camera in every one, in his own voice; his own local edit pipeline does the cutting, and he reviews it before posting.",
+  "count": {
+    "n": "100+",
+    "unit": "videos",
+    "facts": [
+      "Tamil / Tanglish",
+      "tech & AI explainers",
+      "each under 60 s",
+      "English subtitles",
+      "cut on his own local edit pipeline"
+    ]
+  },
+  "linksLabel": "Watch them",
+  "links": [
+    "youtube",
+    "instagram"
+  ],
+  "drawnK": "drawn, not filmed",
+  "drawn": "No footage or thumbnails here: the frame is a drawing of how one reel gets made. The real ones are on the channels.",
+  "sideK": "How one reel gets made · his own local edit pipeline",
+  "legend": {
+    "him": "him",
+    "pipeline": "pipeline",
+    "himNote": "a step he does or checks himself",
+    "pipelineNote": "runs on his machine"
+  },
+  "steps": [
+    {
+      "k": "idea",
+      "who": "him",
+      "t": "Idea → bullet points",
+      "s": "His topic, his hook and 4–6 points. Not read word for word.",
+      "stage": "Idea",
+      "hold": 2200
+    },
+    {
+      "k": "rec",
+      "who": "him",
+      "t": "Records himself on his phone",
+      "s": "On camera, in his own voice, in Tamil / Tanglish.",
+      "stage": "Recording",
+      "hold": 2400
+    },
+    {
+      "k": "trans",
+      "who": "pipeline",
+      "t": "Whisper transcript",
+      "s": "Runs locally on his machine. No cloud.",
+      "stage": "Transcript",
+      "hold": 2000
+    },
+    {
+      "k": "subs",
+      "who": "him",
+      "t": "English subtitles",
+      "s": "One line per spoken line. He checks them.",
+      "stage": "Subtitles",
+      "stamp": "subtitles checked · by him",
+      "hold": 2500
+    },
+    {
+      "k": "cuts",
+      "who": "him",
+      "t": "Cut sheet",
+      "s": "Retakes and silences marked. He checks it before anything is cut.",
+      "stage": "Cut sheet",
+      "stamp": "cut sheet checked · by him",
+      "hold": 2200
+    },
+    {
+      "k": "edit",
+      "who": "pipeline",
+      "t": "Jump cuts, B-roll, cutaways",
+      "s": "Plain jump cuts, news B-roll and red/black motion-graphic cutaways.",
+      "stage": "Edit",
+      "hold": 2500
+    },
+    {
+      "k": "polish",
+      "who": "pipeline",
+      "t": "Voice polish and music",
+      "s": "High-pass, denoise, compressor, de-ess. Music sits under the voice.",
+      "stage": "Polish",
+      "card": [
+        "voice polish",
+        "high-pass 80 Hz · denoise",
+        "compressor · de-ess",
+        "music bed under the voice"
+      ],
+      "hold": 2000
+    },
+    {
+      "k": "review",
+      "who": "him",
+      "t": "Review",
+      "s": "He watches the draft, key word by key word, and signs it off.",
+      "stage": "Review",
+      "stamp": "draft reviewed · by him",
+      "hold": 2400
+    },
+    {
+      "k": "render",
+      "who": "pipeline",
+      "t": "Render",
+      "s": "9:16, 1080 × 1920, under 60 s.",
+      "stage": "Render",
+      "card": [
+        "render + master",
+        "1080 × 1920 · 9:16",
+        "under 60 s"
+      ],
+      "hold": 2000
+    },
+    {
+      "k": "post",
+      "who": "him",
+      "t": "Posts it himself",
+      "s": "By hand, on YouTube and Instagram. Nothing posts on its own.",
+      "stage": "Posted",
+      "stamp": "posted by hand · by him",
+      "hold": 2500
+    }
+  ],
+  "topicsK": "Real topics he has covered",
+  "topicsAria": "Pick a real topic",
+  "topics": [
+    {
+      "t": "AI bubble vs dot-com",
+      "sub": "Is AI the next dot-com bubble?"
+    },
+    {
+      "t": "Internship without a referral",
+      "sub": "An internship with no referral?"
+    },
+    {
+      "t": "Trillion-parameter models",
+      "sub": "What is a trillion-parameter model?"
+    },
+    {
+      "t": "The Nvidia CEO",
+      "sub": "Who is the Nvidia CEO?"
+    },
+    {
+      "t": "How Claude edited a reel",
+      "sub": "Can Claude edit a reel?"
+    },
+    {
+      "t": "A Monkeytype typing bot",
+      "sub": "A bot that types on Monkeytype"
+    }
+  ],
+  "ctrl": {
+    "aria": "Playback of the making",
+    "play": "Play",
+    "pause": "Pause",
+    "playAria": "Play the making",
+    "pauseAria": "Pause the making",
+    "prevAria": "Previous step",
+    "nextAria": "Next step",
+    "pos": "{i} / {n}"
+  },
+  "frame": {
+    "aria": "Drawn 9:16 frame of one reel being made. Step {i} of {n}: {stage}. Activate to {action}.",
+    "tag": "drawn demo",
+    "rec": "REC",
+    "topic": "topic {i}/{n}",
+    "foot": "9:16 · under 60 s",
+    "ideaFile": "idea.md",
+    "bullets": [
+      "hook",
+      "point",
+      "point",
+      "takeaway"
+    ],
+    "transK": "whisper · local · Tamil audio → text",
+    "transNote": "his words, timed",
+    "cutsK": "cut sheet",
+    "cuts": [
+      {
+        "c": "C01",
+        "t": "keep",
+        "ok": true
+      },
+      {
+        "c": "C02",
+        "t": "drop · retake",
+        "ok": false
+      },
+      {
+        "c": "C03",
+        "t": "keep",
+        "ok": true
+      },
+      {
+        "c": "C04",
+        "t": "drop · silence",
+        "ok": false
+      },
+      {
+        "c": "C05",
+        "t": "keep + B-roll",
+        "ok": true
+      }
+    ],
+    "keep": "✓",
+    "drop": "✕",
+    "broll": "news B-roll",
+    "mg": "motion graphic",
+    "mgSub": "red / black cutaway",
+    "subK": "sample subtitle · written for this demo",
+    "mic": "mic · his voice",
+    "micNote": "Tamil / Tanglish",
+    "empty": "no footage yet · just the plan",
+    "lanes": {
+      "cam": "cam",
+      "cut": "cutaway",
+      "subs": "subs",
+      "voice": "voice",
+      "music": "music"
+    },
+    "actPlay": "play",
+    "actPause": "pause",
+    "hintPause": "tap: pause",
+    "hintPlay": "tap: play",
+    "hintStep": "tap: next step",
+    "actStep": "go to the next step"
+  },
+  "live": "Step {i} of {n}, {who}: {t}. {s}",
+  "whoLong": {
+    "him": "done by him",
+    "pipeline": "his pipeline"
+  },
+  "status": "05 videos · {topic} · step {i}/{n} · {stage}"
+}

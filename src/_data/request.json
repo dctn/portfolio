@@ -1,0 +1,133 @@
+{
+  "num": "06",
+  "label": "Request",
+  "labelDim": "· goes to his inbox",
+  "h": "Send a <em class=\"serif\">request.</em>",
+  "sub": "Hiring for a role, a project for your business, or just hello. What you set above comes along as attachments. Nothing is sent until you open it in your own mail app.",
+  "directK": "Or skip the form",
+  "direct": [
+    {
+      "k": "resume"
+    },
+    {
+      "k": "email"
+    },
+    {
+      "k": "github"
+    },
+    {
+      "k": "linkedin"
+    },
+    {
+      "k": "kaggle"
+    }
+  ],
+  "noJs": "Without JavaScript the form can't compile. Write to the address above; it reaches him the same.",
+  "top": "request",
+  "draft": "draft",
+  "compiled": "compiled",
+  "idPrefix": "REQ-",
+  "typeK": "type =",
+  "typeAria": "Type of request",
+  "types": [
+    {
+      "v": "hire",
+      "label": "Hiring"
+    },
+    {
+      "v": "project",
+      "label": "Project"
+    },
+    {
+      "v": "hello",
+      "label": "Hello"
+    }
+  ],
+  "nameK": "from",
+  "namePh": "your name",
+  "emailK": "reply to",
+  "emailPh": "you@company.com",
+  "forK": {
+    "hire": "role",
+    "project": "for",
+    "hello": ""
+  },
+  "forPh": {
+    "hire": "AI/ML or full-stack intern",
+    "project": "my hotel in Yercaud",
+    "hello": ""
+  },
+  "msgK": {
+    "hire": "success =",
+    "project": "success =",
+    "hello": "message"
+  },
+  "msgPh": {
+    "hire": "what should be true after the first three months",
+    "project": "bookings come in on WhatsApp, not missed calls",
+    "hello": "say anything"
+  },
+  "attK": "attached",
+  "attEmpty": "Nothing attached yet. Set it at <a class=\"link\" href=\"#fit\">04 · Fit</a> or <a class=\"link\" href=\"#query\">02 · Query the work</a>.",
+  "attFrom": {
+    "fit": "from 04 · Fit",
+    "query": "from 02 · Query"
+  },
+  "attRemove": "Remove attachment: {title}",
+  "attRemoveT": "remove",
+  "err": {
+    "name": "from: missing",
+    "email": "reply to: not an email address",
+    "prefix": "check · "
+  },
+  "compile": "Compile request",
+  "compileMono": "⏎",
+  "hint": "Opens nothing yet. You see it first.",
+  "previewK": "preview",
+  "open": "Open in my mail app",
+  "copy": "Copy text",
+  "copied": "Copied",
+  "copyFail": "Selected. Press Ctrl+C",
+  "outNote": "Opens your own mail app with this text. You press send.",
+  "mail": {
+    "to": "h.maheswara30@gmail.com",
+    "subject": {
+      "hire": "Hiring: {what} · {name}",
+      "project": "Project: {what} · {name}",
+      "hello": "Hello from {name}"
+    },
+    "whatDefault": {
+      "hire": "a role",
+      "project": "a project",
+      "hello": ""
+    },
+    "head": "REQUEST {id}",
+    "keys": {
+      "filed": "filed",
+      "type": "type",
+      "from": "from",
+      "for": {
+        "hire": "role",
+        "project": "for"
+      },
+      "msg": {
+        "hire": "success =",
+        "project": "success =",
+        "hello": "message"
+      },
+      "att": "attached"
+    },
+    "typeWords": {
+      "hire": "hiring",
+      "project": "project",
+      "hello": "hello"
+    }
+  },
+  "status": {
+    "idle": "06 request · awaiting your input",
+    "draft": "06 request · {type} · drafting",
+    "done": "06 request · {type} · compiled · {id}"
+  },
+  "openMono": "mailto ↗",
+  "attMore": "+ {n} more"
+}
