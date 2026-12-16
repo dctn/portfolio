@@ -55,6 +55,11 @@ html:not(.js) #request .rq-form { display: none; }
 }
 #request .rq-out-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 #request .rq-out-note { margin-top: 12px; color: var(--ink-3); }
+#request .rq-sent { min-height: 1.4em; margin-top: 12px; color: var(--acc); }
+#request .rq-sent:empty { display: none; }
+#request .rq-sent.bad { color: var(--ink); }
+#request .rq-bot { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; clip-path: inset(50%); overflow: hidden; pointer-events: none; }
+#request #rq-send:disabled { opacity: .6; cursor: progress; }
 
 @keyframes rq-in { from { opacity: 0; transform: translateY(10px); } }
 #request .rq-in { animation: rq-in .6s var(--ease) both; }

@@ -1,6 +1,7 @@
 // 06 Request — owner: fit+request worker.
 // Listens to brief:update / brief:clear (from fit and query) and shows them as attachments; hiring is the default type.
 // Nothing opens on its own: Compile → preview → the visitor clicks "Open in my mail app" (openMail) or copies the text.
+// If request.json → send.url is set, "Send to his inbox" also posts it to his Google Apps Script (tools/apps-script/Code.gs).
 import { radios } from '../ui.js';
 
 export default function init(ctx) {
@@ -139,6 +140,32 @@ export default function init(ctx) {
     if (!compiled || !validate(true)) return;
     openMail(`mailto:${M.to}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(text())}`);
   });
+  // Send: posts the compiled request to his Google Apps Script Web app (send.url), which mails it to him with the
+  // visitor's address as Reply-To. Only on this click; the button is only rendered when send.url is set.
+  const sendBtn = $('#rq-send', section), sentEl = $('#rq-sent', section), S = D.send;
+  let sending = false, sentFor = '';
+  if (sendBtn && sentEl && S && S.url) sendBtn.addEventListener('click', async () => {
+    if (sending || !compiled || !validate(true)) return;
+    const body = text();
+    if (sentFor === body) return;                       // same text already delivered: never send it twice
+    if ($('#rq-bot', section).checked) return;          // bots tick the hidden box: send nothing
+    sending = true; sendBtn.disabled = true; sentEl.classList.remove('bad'); sentEl.textContent = S.sending;
+    try {
+      // URL-encoded form body and no custom headers = a "simple" request, so the browser sends no CORS preflight
+      // (Apps Script can't answer one). Apps Script replies with a redirect to googleusercontent.com that carries
+      // Access-Control-Allow-Origin: *, so the JSON { ok, error } is readable here.
+      const fields = new URLSearchParams({ name: name.value.trim(), email: email.value.trim(), subject: subject(), message: body, botcheck: '' });
+      const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined;
+      const r = await fetch(S.url, { method: 'POST', body: fields, signal });
+      const j = await r.json();
+      if (!j || j.ok !== true) throw new Error((j && j.error) || 'not ok');
+      sentFor = body; sentEl.textContent = fill(S.sent, { email: email.value.trim() }); st.textContent = S.st;
+    } catch (er) {
+      // network error, CORS block, timeout, non-JSON reply or { ok: false }: point to the mail app / copy buttons
+      sentEl.classList.add('bad'); sentEl.textContent = S.fail;
+    } finally { sending = false; sendBtn.disabled = false; }
+  });
+
   let copyT = 0;
   copyBtn.addEventListener('click', async () => {
     const t = pre.textContent;

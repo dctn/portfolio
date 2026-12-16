@@ -129,5 +129,16 @@
     "done": "06 request · {type} · compiled · {id}"
   },
   "openMono": "mailto ↗",
-  "attMore": "+ {n} more"
+  "attMore": "+ {n} more",
+  "send": {
+    "url": "https://script.google.com/macros/s/AKfycbzneKoaIK12MJMCcH33mri9Uunmzu5Cqgm49dTiZ8TpMQtz6P-d2VjqMj-TysDPryvd-Q/exec",
+    "sub": "Hiring for a role, a project for your business, or just hello. What you set above comes along as attachments. Nothing is sent until you press Send or open it in your own mail app.",
+    "label": "Send to his inbox",
+    "mono": "send ↗",
+    "sending": "Sending…",
+    "sent": "Sent. He replies to {email}.",
+    "fail": "Couldn't send right now. Open it in your mail app or copy the text instead.",
+    "note": "Send delivers it straight to his inbox. Prefer your own email? Open it in your mail app or copy the text.",
+    "st": "sent"
+  }
 }

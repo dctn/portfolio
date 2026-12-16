@@ -6,6 +6,7 @@ import { serve, launch, newPage, overflow, OUT, home, test, run, assert, noError
 
 const S = await serve(4522); const B = await launch();
 const MAIL = 'h.maheswara30@gmail.com';
+const SEND_URL = JSON.parse(fs.readFileSync(new URL('../src/_data/request.json', import.meta.url), 'utf8')).send.url;
 
 const txt = (page, sel) => page.locator(sel).first().innerText();
 const count = (page, sel) => page.locator(sel).count();
@@ -42,6 +43,7 @@ async function smallTargets(page) {
     const bad = [];
     for (const el of document.querySelectorAll('#fit button, #fit a, #fit [role="slider"], #fit input, #request button, #request a, #request input, #request textarea, #request [role="slider"]')) {
       if (el.closest('.rq-empty, p.note, .fit-next-t')) continue;
+      if (el.matches('[aria-hidden="true"][tabindex="-1"]')) continue;   // spam trap: hidden and unreachable, not a tap target
       const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
       if (r.height < 43.5 || r.width < 43.5) bad.push(`${el.tagName.toLowerCase()}.${el.className} "${(el.textContent || '').trim().slice(0, 20)}" ${Math.round(r.width)}×${Math.round(r.height)}`);
     }
@@ -181,6 +183,9 @@ for (const device of [DESKTOP, PHONE]) for (const theme of ['light', 'dark']) {
     const pre = await txt(page, '#rq-pre');
     assert(/Priya Test <priya@example.com>/.test(pre) && /ML engineer intern/.test(pre) && /RAG \/ LLM work/.test(pre) && /Clinic website/.test(pre), 'preview text:\n' + pre);
     c = await captured(); assert(!c.length, 'compile opened something: ' + JSON.stringify(c));
+    // Send renders only with request.json → send.url; without it the mail app is the solid button (Send itself: tests/send.mjs)
+    if (SEND_URL) assert(await count(page, '#rq-send') === 1 && await page.locator('#rq-open').getAttribute('class') === 'btn-line', 'Send + line mail button with send.url');
+    else assert(!(await count(page, '#rq-send')) && !(await count(page, '#rq-sent')) && await page.locator('#rq-open').getAttribute('class') === 'btn-solid', 'no Send without send.url');
     if (!phone) await page.waitForFunction(() => /06 request · hiring · compiled/.test(document.querySelector('#bar-status-t').textContent), null, { timeout: 3000 });
     await noOverflow(page, 'request compiled');
     await shotEl(page, '#request', `request-compiled-${tag}`);

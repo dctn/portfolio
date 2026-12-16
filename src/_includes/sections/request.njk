@@ -1,8 +1,9 @@
 {#- 06 Request — owner: fit+request worker. A request form pre-filled from 04 Fit and 02 Query (brief:update), hiring first.
-    Nothing opens on its own: compile → preview → the visitor clicks "Open in my mail app" (core openMail) or copies the text. #}
+    Nothing opens on its own: compile → preview → the visitor clicks "Open in my mail app" (core openMail) or copies the text.
+    "Send to his inbox" (#rq-send, #rq-sent) renders only when request.json → send.url (his Google Apps Script Web app URL) is set. #}
 {%- set R = request %}
 <section class="sec request" id="request" data-section="request" aria-labelledby="request-h">
-  {% set d = { num: R.num, label: R.label, labelDim: R.labelDim, h: R.h, sub: R.sub, hid: 'request-h' } %}{% include "sec-head.njk" %}
+  {% set d = { num: R.num, label: R.label, labelDim: R.labelDim, h: R.h, sub: R.send.sub if R.send.url else R.sub, hid: 'request-h' } %}{% include "sec-head.njk" %}
   <div class="sec-body wrap rq-grid">
     <aside class="rq-side rv" aria-labelledby="rq-direct-k">
       <p class="label" id="rq-direct-k">{{ R.directK }}</p>
@@ -39,6 +40,7 @@
           </div>
         </div>
         <p class="rq-err mono" id="rq-err" role="alert"></p>
+        <input type="checkbox" name="botcheck" id="rq-bot" class="rq-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="rq-acts">
           <button type="submit" class="btn-solid" id="rq-compile">{{ R.compile }} <span class="mono">{{ R.compileMono }}</span></button>
           <span class="label rq-hint">{{ R.hint }}</span>
@@ -47,10 +49,18 @@
           <p class="label">{{ R.previewK }}</p>
           <pre class="mono rq-pre" id="rq-pre" tabindex="0"></pre>
           <div class="rq-out-acts">
+            {%- if R.send.url %}
+            <button type="button" class="btn-solid" id="rq-send">{{ R.send.label }} <span class="mono">{{ R.send.mono }}</span></button>
+            <button type="button" class="btn-line" id="rq-open">{{ R.open }} <span class="mono">{{ R.openMono }}</span></button>
+            {%- else %}
             <button type="button" class="btn-solid" id="rq-open">{{ R.open }} <span class="mono">{{ R.openMono }}</span></button>
+            {%- endif %}
             <button type="button" class="btn-line" id="rq-copy">{{ R.copy }}</button>
           </div>
-          <p class="mono rq-out-note">{{ R.outNote }}</p>
+          {%- if R.send.url %}
+          <p class="mono rq-sent" id="rq-sent" role="status" aria-live="polite"></p>
+          {%- endif %}
+          <p class="mono rq-out-note">{{ R.send.note if R.send.url else R.outNote }}</p>
         </div>
       </div>
     </form>
